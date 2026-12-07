@@ -4,12 +4,12 @@
 
 const en = {
   meta: {
-    title: 'Youssef Sahih — React/TypeScript Developer · Apprenticeship January 2027 · Paris',
+    title: 'Youssef Sahih — Software Engineer, AI & Back-end · Apprenticeship January 2027 · Paris',
     description:
-      'React/TypeScript developer at 42 Paris, seeking a 24-month apprenticeship (alternance) from January 2027 in Île-de-France: frontend, fullstack or QA automation.',
-    ogAlt: 'Youssef Sahih — React/TypeScript developer, apprenticeship from January 2027, Paris',
+      'Software engineer at 42 Paris (RNCP level 7), seeking a 24-month apprenticeship (alternance) from January 2027 in Île-de-France: software engineering, AI, data or back-end.',
+    ogAlt: 'Youssef Sahih — Software Engineer, AI & back-end, apprenticeship from January 2027, Paris',
     ogTagline: '24-month apprenticeship · January 2027 intake · Paris',
-    ogRole: 'React / TypeScript Developer',
+    ogRole: 'Software Engineer · AI & Back-end',
     ogLocale: 'en_US',
     jobTitle: 'Software Engineer',
   },
@@ -33,10 +33,10 @@ const en = {
   },
 
   hero: {
-    title: 'Software Engineer — React, TypeScript, Testing',
+    title: 'Software Engineer — AI, Back-end, TypeScript',
     availability: 'Seeking a 24-month apprenticeship (alternance) · January 2027 intake · Paris / Île-de-France',
     headline:
-      'Software engineer with three years in production React and TypeScript, who has owned the end-to-end test suite as well as the features.',
+      'Software engineer with three years of experience, 26 months of it in production. I build reliable back-ends and AI tools, and I prove what I ship with tests.',
     stats: [
       { value: '138', label: 'Merged pull requests' },
       { value: '109', label: 'Cypress specs' },
@@ -53,8 +53,8 @@ const en = {
   about: {
     title: 'About Me',
     paragraphs: [
-      "Software engineer with three years in production React and TypeScript, who has owned the end-to-end test suite as well as the features. 138 merged pull requests over 26 months in one production codebase, 109 Cypress specs and a 133-test Playwright suite. Backend and systems work in Node, NestJS and C++ through personal and 42 Network projects. Frontend Developer at **Im'enSe** from August 2024 to October 2026, building QHSE-sector web applications with React 18 and TypeScript.",
-      'Trained at **1337** — part of the 42 Network — from 2022 to October 2026, a curriculum built on systems programming, algorithms, network architecture, and peer-to-peer collaboration with no lectures and no instructors. Since November 2026 at **42 Paris**, preparing RNCP 39774 “Expert en architecture informatique” (level 7). Based in Paris 17e and looking for a 24-month apprenticeship (alternance) starting with the January 2027 intake, on frontend, fullstack or QA automation work.',
+      "Software engineer with three years of experience. On the AI side, I built **Sentra**, a meeting assistant that transcribes speech locally with whisper.cpp and lets you query the transcripts through the Claude API. On the back-end side, **billing-service** runs webhook-driven Stripe billing whose idempotency is verified by a test that fires 8 concurrent webhooks. At **Im'enSe**, a Belgian QHSE SaaS, from August 2024 to October 2026: 138 merged pull requests in TypeScript, a data layer wired to REST APIs, and ownership of the end-to-end suite (109 Cypress specs, 133 Playwright tests in CI).",
+      'Trained at **1337** — part of the 42 Network — from 2022 to October 2026, a curriculum built on systems programming, algorithms, network architecture, and peer-to-peer collaboration with no lectures and no instructors. Since November 2026 at **42 Paris**, preparing RNCP 39774 “Expert en architecture informatique” (level 7). Based in Île-de-France and looking for a 24-month apprenticeship (alternance) starting with the January 2027 intake, in software engineering, AI, data or back-end, on a two-weeks-company / one-week-school rhythm.',
     ],
     stats: [
       { value: '3+', label: 'Years experience' },
@@ -66,14 +66,14 @@ const en = {
   skills: {
     title: 'Skills',
     categories: [
-      { label: 'Frontend', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5/CSS', 'SCSS', 'Tailwind CSS', 'Design Tokens', 'Redux Toolkit', 'RTK Query', 'Formik', 'Yup', 'react-i18next'] },
-      { label: 'Libraries', skills: ['React Router v6', 'TanStack Table', 'Recharts', 'Framer Motion', 'react-dnd', 'dayjs'] },
+      { label: 'AI & LLM', skills: ['Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'LLM Integration'] },
       { label: 'Backend & Systems', skills: ['Node.js', 'NestJS', 'Express.js', 'REST API Design', 'WebSockets', 'Socket.io', 'Python', 'C', 'C++98'] },
-      { label: 'Auth & Security', skills: ['JWT', 'OAuth 2.0', '2FA', 'Refresh Token Rotation', 'Session Management', 'Rate Limiting', 'Middleware'] },
       { label: 'Database', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL', 'Prisma ORM', 'Relational Modeling'] },
       { label: 'DevOps & CI/CD', skills: ['Git', 'CI/CD', 'Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Vercel', 'Railway', 'VPS Deployment'] },
-      { label: 'AI & LLM', skills: ['Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'LLM Integration'] },
       { label: 'Testing & Tools', skills: ['Cypress', 'Playwright', 'Jest', 'Vitest', 'React Testing Library', 'Network Mocking', 'Test Fixtures', 'Postman', 'Vite', 'Electron', 'Jira', 'Agile/Scrum'] },
+      { label: 'Frontend', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5/CSS', 'SCSS', 'Tailwind CSS', 'Design Tokens', 'Redux Toolkit', 'RTK Query', 'Formik', 'Yup', 'react-i18next'] },
+      { label: 'Auth & Security', skills: ['JWT', 'OAuth 2.0', '2FA', 'Refresh Token Rotation', 'Session Management', 'Rate Limiting', 'Middleware'] },
+      { label: 'Libraries', skills: ['React Router v6', 'TanStack Table', 'Recharts', 'Framer Motion', 'react-dnd', 'dayjs'] },
     ],
   },
 
@@ -237,7 +237,7 @@ const en = {
     emailLabel: 'Email',
     phoneLabel: 'Phone',
     locationLabel: 'Location',
-    location: 'Paris 17e, France',
+    location: 'Île-de-France (Argenteuil, 95)',
     languagesLabel: 'Languages',
     languages: [
       { name: 'Arabic', level: 'Native' },
@@ -279,7 +279,7 @@ const en = {
 
   footer: {
     tagline:
-      'Software engineer building production web applications with React and TypeScript, and the test suites behind them.',
+      'Software engineer: reliable back-ends, AI tools, and the tests that prove they work.',
     quickLinks: 'Quick links',
     contact: 'Contact',
     copyright: '© 2026 Youssef Sahih — Software Engineer',

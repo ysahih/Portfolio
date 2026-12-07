@@ -40,6 +40,13 @@ export const RESUME_DATA = {
 
   projects: [
     {
+      id: "sentra",
+      techStack: ["React", "TypeScript", "Electron", "Node.js", "whisper.cpp", "AssemblyAI", "Claude API", "GitHub Actions"],
+      repo: "https://github.com/ysahih/sentra-challenge",
+      category: "personal",
+      featured: true,
+    },
+    {
       id: "billing",
       techStack: ["TypeScript", "Next.js 15", "PostgreSQL", "Prisma", "Playwright", "Vitest", "GitHub Actions", "Stripe"],
       repo: "https://github.com/ysahih/billing-service",
@@ -52,13 +59,6 @@ export const RESUME_DATA = {
       techStack: ["Next.js", "NestJS", "TypeScript", "Socket.io", "PostgreSQL", "Prisma", "Docker", "OAuth", "JWT"],
       repo: "https://github.com/ysahih/PingPong",
       category: "web",
-      featured: true,
-    },
-    {
-      id: "sentra",
-      techStack: ["React", "TypeScript", "Electron", "Node.js", "whisper.cpp", "AssemblyAI", "Claude API", "GitHub Actions"],
-      repo: "https://github.com/ysahih/sentra-challenge",
-      category: "personal",
       featured: true,
     },
     {

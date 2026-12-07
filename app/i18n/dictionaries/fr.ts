@@ -6,14 +6,14 @@ import type { Dictionary } from './en';
 
 const fr: Dictionary = {
   meta: {
-    title: 'Youssef Sahih — Développeur React/TypeScript · Alternance janvier 2027 · Paris',
+    title: 'Youssef Sahih — Software Engineer IA & back-end · Alternance janvier 2027 · Paris',
     description:
-      'Développeur React/TypeScript à 42 Paris, je recherche une alternance de 24 mois dès janvier 2027 en Île-de-France : frontend, fullstack ou automatisation QA.',
-    ogAlt: 'Youssef Sahih — Développeur React/TypeScript, alternance janvier 2027, Paris',
+      'Software engineer à 42 Paris (RNCP 7), je recherche une alternance de 24 mois dès janvier 2027 en Île-de-France : software engineering, IA, data ou back-end.',
+    ogAlt: 'Youssef Sahih — Software Engineer IA & back-end, alternance janvier 2027, Paris',
     ogTagline: 'Alternance de 24 mois · rentrée de janvier 2027 · Paris',
-    ogRole: 'Développeur React / TypeScript',
+    ogRole: 'Software Engineer · IA & back-end',
     ogLocale: 'fr_FR',
-    jobTitle: 'Développeur logiciel',
+    jobTitle: 'Software Engineer',
   },
 
   nav: {
@@ -35,10 +35,10 @@ const fr: Dictionary = {
   },
 
   hero: {
-    title: 'Développeur logiciel — React, TypeScript, tests',
+    title: 'Software Engineer — IA, back-end, TypeScript',
     availability: 'Recherche une alternance de 24 mois · rentrée de janvier 2027 · Paris / Île-de-France',
     headline:
-      'Développeur logiciel avec trois ans d’expérience en production sur React et TypeScript, responsable des tests end-to-end autant que des fonctionnalités.',
+      'Software engineer avec trois ans d’expérience, dont 26 mois en production. Je construis des back-ends fiables et des outils IA, et je mesure ce que je livre par les tests.',
     stats: [
       { value: '138', label: 'Pull requests fusionnées' },
       { value: '109', label: 'Specs Cypress' },
@@ -55,8 +55,8 @@ const fr: Dictionary = {
   about: {
     title: 'À propos',
     paragraphs: [
-      'Développeur logiciel avec trois ans d’expérience en production sur React et TypeScript, responsable des tests end-to-end autant que des fonctionnalités : 138 pull requests fusionnées en 26 mois sur une même base de code en production, 109 specs Cypress et une suite Playwright de 133 tests. Côté backend et systèmes, Node, NestJS et C++, à travers des projets personnels et ceux du réseau 42. Développeur frontend chez **Im’enSe** d’août 2024 à octobre 2026, sur des applications web pour le secteur QHSE en React 18 et TypeScript.',
-      'Formé à **1337** (réseau 42) de 2022 à octobre 2026 : programmation système, algorithmique, architecture réseau et apprentissage entre pairs, sans cours magistraux ni formateurs. Depuis novembre 2026, je prépare à **42 Paris** le titre RNCP 39774 « Expert en architecture informatique » (niveau 7). Basé à Paris 17e, je recherche un contrat d’apprentissage de 24 mois à partir de la rentrée de janvier 2027, en développement frontend, fullstack ou automatisation QA.',
+      'Software engineer avec trois ans d’expérience. Côté IA, j’ai construit **Sentra**, un assistant de réunion qui transcrit la voix en local avec whisper.cpp et permet d’interroger les transcriptions via l’API Claude. Côté back-end, **billing-service** gère une facturation Stripe pilotée par webhooks, dont l’idempotence est vérifiée par un test qui envoie 8 webhooks concurrents. Chez **Im’enSe**, éditeur SaaS QHSE belge, d’août 2024 à octobre 2026 : 138 pull requests fusionnées en TypeScript, une couche de données connectée aux API REST, et la responsabilité des tests end-to-end (109 specs Cypress, 133 tests Playwright en CI).',
+      'Formé à **1337** (réseau 42) de 2022 à octobre 2026 : programmation système, algorithmique, architecture réseau et apprentissage entre pairs, sans cours magistraux ni formateurs. Depuis novembre 2026, je prépare à **42 Paris** le titre RNCP 39774 « Expert en architecture informatique » (niveau 7). Basé en Île-de-France, je recherche un contrat d’apprentissage de 24 mois à partir de la rentrée de janvier 2027, en software engineering, IA, data ou back-end, au rythme de deux semaines en entreprise et une semaine à l’école.',
     ],
     stats: [
       { value: '3+', label: 'Ans d’expérience' },
@@ -68,14 +68,14 @@ const fr: Dictionary = {
   skills: {
     title: 'Compétences',
     categories: [
-      { label: 'Frontend', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5/CSS', 'SCSS', 'Tailwind CSS', 'Design tokens', 'Redux Toolkit', 'RTK Query', 'Formik', 'Yup', 'react-i18next'] },
-      { label: 'Bibliothèques', skills: ['React Router v6', 'TanStack Table', 'Recharts', 'Framer Motion', 'react-dnd', 'dayjs'] },
+      { label: 'IA & LLM', skills: ['Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'Intégration de LLM'] },
       { label: 'Backend & systèmes', skills: ['Node.js', 'NestJS', 'Express.js', 'Conception d’API REST', 'WebSockets', 'Socket.io', 'Python', 'C', 'C++98'] },
-      { label: 'Authentification & sécurité', skills: ['JWT', 'OAuth 2.0', '2FA', 'Rotation des refresh tokens', 'Gestion de sessions', 'Rate limiting', 'Middleware'] },
       { label: 'Bases de données', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL', 'Prisma ORM', 'Modélisation relationnelle'] },
       { label: 'DevOps & CI/CD', skills: ['Git', 'CI/CD', 'Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Vercel', 'Railway', 'Déploiement sur VPS'] },
-      { label: 'IA & LLM', skills: ['Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'Intégration de LLM'] },
       { label: 'Tests & outils', skills: ['Cypress', 'Playwright', 'Jest', 'Vitest', 'React Testing Library', 'Mock réseau', 'Fixtures de test', 'Postman', 'Vite', 'Electron', 'Jira', 'Agile/Scrum'] },
+      { label: 'Frontend', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5/CSS', 'SCSS', 'Tailwind CSS', 'Design tokens', 'Redux Toolkit', 'RTK Query', 'Formik', 'Yup', 'react-i18next'] },
+      { label: 'Authentification & sécurité', skills: ['JWT', 'OAuth 2.0', '2FA', 'Rotation des refresh tokens', 'Gestion de sessions', 'Rate limiting', 'Middleware'] },
+      { label: 'Bibliothèques', skills: ['React Router v6', 'TanStack Table', 'Recharts', 'Framer Motion', 'react-dnd', 'dayjs'] },
     ],
   },
 
@@ -239,7 +239,7 @@ const fr: Dictionary = {
     emailLabel: 'E-mail',
     phoneLabel: 'Téléphone',
     locationLabel: 'Localisation',
-    location: 'Paris 17e, France',
+    location: 'Île-de-France (Argenteuil, 95)',
     languagesLabel: 'Langues',
     languages: [
       { name: 'Arabe', level: 'langue maternelle' },
@@ -281,10 +281,10 @@ const fr: Dictionary = {
 
   footer: {
     tagline:
-      'Développeur logiciel : des applications web en production avec React et TypeScript, et les suites de tests qui les accompagnent.',
+      'Software engineer : des back-ends fiables, des outils IA, et les tests qui prouvent qu’ils fonctionnent.',
     quickLinks: 'Liens rapides',
     contact: 'Contact',
-    copyright: '© 2026 Youssef Sahih — Développeur logiciel',
+    copyright: '© 2026 Youssef Sahih — Software Engineer',
     builtBy: 'Conçu et développé par Youssef Sahih',
     scrollTop: 'Revenir en haut',
   },
