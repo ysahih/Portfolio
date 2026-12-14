@@ -33,6 +33,10 @@ const CATEGORY_COLORS: Record<ProjectCategory, string> = {
 };
 
 const PROJECT_TERMINALS: Record<ProjectId, { command: string; output: string[] }> = {
+  sentinel: {
+    command: 'make eval PACK=it-ops',
+    output: ['✓ retrieval recall@8 1.0', '✓ qa accuracy 0.92', '✓ agent tasks 0.88', '→ live on render'],
+  },
   billing: {
     command: 'npm test',
     output: ['✓ 8 concurrent webhooks → 1 processed', '✓ pricing → checkout → active (playwright)', '→ live on vercel'],

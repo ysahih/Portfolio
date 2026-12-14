@@ -35,7 +35,7 @@ const fr: Dictionary = {
   },
 
   hero: {
-    title: 'Software Engineer — IA, back-end, TypeScript',
+    title: 'Software Engineer — IA & back-end Python',
     availability: 'Recherche une alternance de 24 mois · rentrée de janvier 2027 · Paris / Île-de-France',
     headline:
       'Software engineer avec trois ans d’expérience, dont 26 mois en production. Je construis des back-ends fiables et des outils IA, et je mesure ce que je livre par les tests.',
@@ -55,7 +55,7 @@ const fr: Dictionary = {
   about: {
     title: 'À propos',
     paragraphs: [
-      'Software engineer avec trois ans d’expérience. Côté IA, j’ai construit **Sentra**, un assistant de réunion qui transcrit la voix en local avec whisper.cpp et permet d’interroger les transcriptions via l’API Claude. Côté back-end, **billing-service** gère une facturation Stripe pilotée par webhooks, dont l’idempotence est vérifiée par un test qui envoie 8 webhooks concurrents. Chez **Im’enSe**, éditeur SaaS QHSE belge, d’août 2024 à octobre 2026 : 138 pull requests fusionnées en TypeScript, une couche de données connectée aux API REST, et la responsabilité des tests end-to-end (109 specs Cypress, 133 tests Playwright en CI).',
+      'Software engineer avec trois ans d’expérience. Mon projet principal est **Sentinel**, une plateforme open source de RAG et d’agents IA en Python (FastAPI, pgvector, LangGraph, MCP) : réponses ancrées dans les documents avec citations vérifiées, agents dont les actions attendent une validation humaine, et qualité mesurée sur 80 cas de référence. J’ai aussi construit **Sentra**, un assistant de réunion qui transcrit la voix en local avec whisper.cpp et permet d’interroger les transcriptions via l’API Claude. Côté back-end, **billing-service** gère une facturation Stripe pilotée par webhooks, dont l’idempotence est vérifiée par un test qui envoie 8 webhooks concurrents. Chez **Im’enSe**, éditeur SaaS QHSE belge, d’août 2024 à octobre 2026 : 138 pull requests fusionnées en TypeScript, une couche de données connectée aux API REST, et la responsabilité des tests end-to-end (109 specs Cypress, 133 tests Playwright en CI).',
       'Formé à **1337** (réseau 42) de 2022 à octobre 2026 : programmation système, algorithmique, architecture réseau et apprentissage entre pairs, sans cours magistraux ni formateurs. Depuis novembre 2026, je prépare à **42 Paris** le titre RNCP 39774 « Expert en architecture informatique » (niveau 7). Basé en Île-de-France, je recherche un contrat d’apprentissage de 24 mois à partir de la rentrée de janvier 2027, en software engineering, IA, data ou back-end, au rythme de deux semaines en entreprise et une semaine à l’école.',
     ],
     stats: [
@@ -68,9 +68,9 @@ const fr: Dictionary = {
   skills: {
     title: 'Compétences',
     categories: [
-      { label: 'IA & LLM', skills: ['Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'Intégration de LLM'] },
-      { label: 'Backend & systèmes', skills: ['Node.js', 'NestJS', 'Express.js', 'Conception d’API REST', 'WebSockets', 'Socket.io', 'Python', 'C', 'C++98'] },
-      { label: 'Bases de données', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL', 'Prisma ORM', 'Modélisation relationnelle'] },
+      { label: 'IA & LLM', skills: ['RAG', 'LangGraph', 'MCP', 'Évaluation de LLM', 'Ollama', 'API Gemini', 'Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'Intégration de LLM'] },
+      { label: 'Backend & systèmes', skills: ['Python', 'FastAPI', 'SQLAlchemy', 'Node.js', 'NestJS', 'Express.js', 'Conception d’API REST', 'WebSockets', 'Socket.io', 'C', 'C++98'] },
+      { label: 'Bases de données', skills: ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'SQL', 'Prisma ORM', 'Modélisation relationnelle'] },
       { label: 'DevOps & CI/CD', skills: ['Git', 'CI/CD', 'Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Vercel', 'Railway', 'Déploiement sur VPS'] },
       { label: 'Tests & outils', skills: ['Cypress', 'Playwright', 'Jest', 'Vitest', 'React Testing Library', 'Mock réseau', 'Fixtures de test', 'Postman', 'Vite', 'Electron', 'Jira', 'Agile/Scrum'] },
       { label: 'Frontend', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5/CSS', 'SCSS', 'Tailwind CSS', 'Design tokens', 'Redux Toolkit', 'RTK Query', 'Formik', 'Yup', 'react-i18next'] },
@@ -149,6 +149,14 @@ const fr: Dictionary = {
           'Projet du réseau 42. Architecture full-stack de bout en bout : frontend Next.js, API REST NestJS, backend PostgreSQL/Prisma. Authentification JWT avec OAuth 2.0, 2FA, rotation des refresh tokens, rate limiting et guards. Multijoueur en temps réel avec Socket.io, matchmaking et chat complet avec canaux publics et privés. Conteneurisé avec Docker Compose.',
         challenge:
           'Synchroniser l’état de jeu et le chat en temps réel via Socket.io, derrière une authentification JWT, OAuth 2.0 et 2FA.',
+      },
+      sentinel: {
+        title: 'Sentinel — plateforme RAG & agents IA',
+        impact: 'Intelligence documentaire open source à la qualité mesurée',
+        description:
+          'Répond en français ou en anglais à partir des documents d’une organisation, chaque citation étant vérifiée contre sa source (recherche hybride pgvector + plein texte, fusion par rang). Un agent LangGraph appelle les outils du domaine et suspend les actions d’écriture jusqu’à la validation d’une personne. Les documents arrivent par upload, dossier surveillé ou webhooks signés HMAC, puis sont indexés, extraits et vérifiés contre des règles d’alerte. Les outils sont exposés via un serveur MCP. Les domaines sont des packs (opérations IT, QHSE). Évalué sur 80 cas de référence pour un modèle Qwen local et Gemini en offre gratuite ; coût d’exploitation nul.',
+        challenge:
+          'Garder un petit modèle local ancré dans les documents : refuser quand ils ne répondent pas, et prouver chaque citation au lieu de faire confiance au modèle.',
       },
       sentra: {
         title: 'Sentra — Intelligence de réunion',

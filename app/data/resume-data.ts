@@ -40,6 +40,14 @@ export const RESUME_DATA = {
 
   projects: [
     {
+      id: "sentinel",
+      techStack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "LangGraph", "MCP", "Ollama", "Gemini", "Docker", "Playwright", "GitHub Actions"],
+      repo: "https://github.com/ysahih/Sentinel",
+      liveUrl: "https://sentinel-75wy.onrender.com/ui",
+      category: "personal",
+      featured: true,
+    },
+    {
       id: "sentra",
       techStack: ["React", "TypeScript", "Electron", "Node.js", "whisper.cpp", "AssemblyAI", "Claude API", "GitHub Actions"],
       repo: "https://github.com/ysahih/sentra-challenge",
