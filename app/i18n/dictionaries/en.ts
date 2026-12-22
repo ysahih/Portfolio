@@ -1,305 +1,166 @@
-/* English dictionary. This file is the source of truth for the Dictionary
-   type: fr.ts must provide exactly the same shape.
-   In paragraph strings, **text** is rendered as an accent-coloured span. */
-
+/* Source of truth for the Dictionary type: fr.ts must have the same shape. */
 const en = {
   meta: {
-    title: 'Youssef Sahih — Software Engineer, AI & Back-end · Apprenticeship January 2027 · Paris',
+    title: 'Youssef Sahih, software engineer (AI & back-end), apprenticeship January 2027, Paris',
     description:
-      'Software engineer at 42 Paris (RNCP level 7), seeking a 24-month apprenticeship (alternance) from January 2027 in Île-de-France: software engineering, AI, data or back-end.',
-    ogAlt: 'Youssef Sahih — Software Engineer, AI & back-end, apprenticeship from January 2027, Paris',
-    ogTagline: '24-month apprenticeship · January 2027 intake · Paris',
-    ogRole: 'Software Engineer · AI & Back-end',
+      'Software engineer at 42 Paris, looking for a 24-month apprenticeship (alternance) from January 2027 in Île-de-France. Run my C raycaster, my citation checker and a webhook race in your browser.',
     ogLocale: 'en_US',
-    jobTitle: 'Software Engineer',
+    ogRole: 'Software engineer, AI and back-end',
+    ogLine: '24-month apprenticeship from January 2027, Paris',
+    ogAlt: 'Youssef Sahih, software engineer, looking for an apprenticeship from January 2027 in Paris',
   },
-
   nav: {
-    items: {
-      home: 'Home',
-      about: 'About',
-      skills: 'Skills',
-      experience: 'Experience',
-      projects: 'Projects',
-      education: 'Education',
-      contact: 'Contact',
-    },
-    homeAria: 'Youssef Sahih — back to top',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
-    toLight: 'Switch to light mode',
-    toDark: 'Switch to dark mode',
-    langSwitch: { label: 'FR', aria: 'Lire en français', href: '/fr', hrefLang: 'fr' },
+    label: 'Main', home: 'Youssef Sahih, top of page', skip: 'Skip to content',
+    work: 'Work', experience: 'Experience', background: 'Background', contact: 'Contact',
+    other: { label: 'Français', href: '/fr', lang: 'fr' },
+    theme: 'Switch between light and dark',
   },
-
   hero: {
-    title: 'Software Engineer — AI & Python back-end',
-    availability: 'Seeking a 24-month apprenticeship (alternance) · January 2027 intake · Paris / Île-de-France',
-    headline:
-      'Software engineer with three years of experience, 26 months of it in production. I build reliable back-ends and AI tools, and I prove what I ship with tests.',
-    stats: [
-      { value: '138', label: 'Merged pull requests' },
-      { value: '109', label: 'Cypress specs' },
-      { value: '133', label: 'Playwright tests' },
+    role: 'Software engineer, AI and back-end',
+    statement: 'I build back-ends and AI tools, and I ship the tests that prove they work. Three years of experience, 26 months of it in production.',
+    cv: 'Download résumé', cvOther: 'CV en français', contact: 'Email me',
+    facts: [
+      { term: 'Looking for', value: '24-month apprenticeship (alternance)' },
+      { term: 'Start', value: 'January 2027' },
+      { term: 'Rhythm', value: '2 weeks company, 1 week school' },
+      { term: 'Where', value: 'Paris and Île-de-France' },
     ],
-    viewWork: 'View my work',
-    resume: {
-      primary: 'Download résumé',
-      secondary: 'CV en français',
-      secondaryLang: 'fr',
+  },
+  maze: {
+    caption: 'This is cub3D, the raycaster I wrote in C with a teammate in 2023. The same source now runs here as WebAssembly, in a maze shaped like my initials.',
+    canvas: 'First-person view of a 3D maze, drawn live by a C program',
+    play: 'Take the controls', stop: 'Hand back the controls', pause: 'Pause', resume: 'Resume',
+    help: 'Arrow keys to turn and move, A and D to sidestep, Esc to stop.',
+    forward: 'Move forward', back: 'Move back', left: 'Turn left', right: 'Turn right',
+    map: 'Map of the maze: the walls spell Y S',
+  },
+  work: {
+    title: 'Don’t read about my work. Run it.',
+    intro: 'Three things I built, each reduced to the part that was hard. Change the inputs and try to break them.',
+    code: 'Code', demo: 'Live demo',
+  },
+  sentinel: {
+    title: 'Sentinel checks its own citations',
+    body: 'An open-source platform that answers questions from an organisation’s documents, in French or English. The model must quote its source, and every quote is checked against the text before you see it. Its agent can propose changes, but a person approves each one.',
+    note: 'The hard part was keeping a small local model honest: making it refuse when the documents don’t answer.',
+    results: [
+      { value: '80', label: 'reference questions and tasks in the evaluation set' },
+      { value: '0.95 to 1.0', label: 'recall@8 with hybrid search' },
+      { value: '0.92', label: 'answer accuracy with a local 7B model' },
+    ],
+    demo: {
+      source: 'Source document (fictional company)', quote: 'Quote claimed by the model',
+      presets: [
+        { label: 'Exact', text: 'the SLO is breached' },
+        { label: 'Shortened with …', text: 'SEV1 and SEV2: 100 % … counts against the error budget' },
+        { label: 'One number changed', text: 'Planned maintenance announced 14 days in advance is excluded' },
+        { label: 'Paraphrased', text: 'Maintenance does not count towards downtime' },
+      ],
+      ok: 'Verified. The quote is in the source, highlighted above.',
+      short: 'Rejected. Too short to prove anything.',
+      missing: 'Rejected. The source never says:',
+      port: 'The same check as Sentinel’s citations.py, ported to TypeScript.',
     },
   },
-
-  about: {
-    title: 'About Me',
-    paragraphs: [
-      "Software engineer with three years of experience. My main project is **Sentinel**, an open-source RAG and AI-agent platform in Python (FastAPI, pgvector, LangGraph, MCP): grounded answers with verified citations, agents whose actions wait for human approval, and quality measured on 80 golden items. I also built **Sentra**, a meeting assistant that transcribes speech locally with whisper.cpp and lets you query the transcripts through the Claude API. On the back-end side, **billing-service** runs webhook-driven Stripe billing whose idempotency is verified by a test that fires 8 concurrent webhooks. At **Im'enSe**, a Belgian QHSE SaaS, from August 2024 to October 2026: 138 merged pull requests in TypeScript, a data layer wired to REST APIs, and ownership of the end-to-end suite (109 Cypress specs, 133 Playwright tests in CI).",
-      'Trained at **1337** — part of the 42 Network — from 2022 to October 2026, a curriculum built on systems programming, algorithms, network architecture, and peer-to-peer collaboration with no lectures and no instructors. Since November 2026 at **42 Paris**, preparing RNCP 39774 “Expert en architecture informatique” (level 7). Based in Île-de-France and looking for a 24-month apprenticeship (alternance) starting with the January 2027 intake, in software engineering, AI, data or back-end, on a two-weeks-company / one-week-school rhythm.',
-    ],
-    stats: [
-      { value: '3+', label: 'Years experience' },
-      { value: '138', label: 'Merged pull requests' },
-      { value: '7', label: 'Locales in production i18n' },
-    ],
+  billing: {
+    title: 'Eight copies of one webhook, one invoice',
+    body: 'Stripe can deliver the same event several times at once. If the code checks first and writes second, several copies slip through the gap. billing-service inserts the event id first, in the same transaction as the change, so the database picks a single winner.',
+    note: 'In the repository, a test sends 8 real copies at once to PostgreSQL. This is a model of that race.',
+    demo: {
+      strategy: 'Strategy', naive: 'Check, then write', safe: 'Insert first',
+      crash: 'Crash the first delivery', run: 'Send 8 webhooks again',
+      delivery: 'Delivery', processed: 'processed', duplicate: 'duplicate', failed: 'crashed',
+      legend: { check: 'looks up the event', wait: 'waits for the lock', apply: 'writes the invoice' },
+      one: 'invoice recorded. Correct.', many: 'invoices recorded. The customer is billed several times.',
+      chart: 'Timeline of 8 simultaneous deliveries',
+    },
   },
-
-  skills: {
-    title: 'Skills',
-    categories: [
-      { label: 'AI & LLM', skills: ['RAG', 'LangGraph', 'MCP', 'LLM Evaluation', 'Ollama', 'Gemini API', 'Claude Code', 'Claude API', 'whisper.cpp', 'AssemblyAI', 'LLM Integration'] },
-      { label: 'Backend & Systems', skills: ['Python', 'FastAPI', 'SQLAlchemy', 'Node.js', 'NestJS', 'Express.js', 'REST API Design', 'WebSockets', 'Socket.io', 'C', 'C++98'] },
-      { label: 'Database', skills: ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'SQL', 'Prisma ORM', 'Relational Modeling'] },
-      { label: 'DevOps & CI/CD', skills: ['Git', 'CI/CD', 'Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Vercel', 'Railway', 'VPS Deployment'] },
-      { label: 'Testing & Tools', skills: ['Cypress', 'Playwright', 'Jest', 'Vitest', 'React Testing Library', 'Network Mocking', 'Test Fixtures', 'Postman', 'Vite', 'Electron', 'Jira', 'Agile/Scrum'] },
-      { label: 'Frontend', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5/CSS', 'SCSS', 'Tailwind CSS', 'Design Tokens', 'Redux Toolkit', 'RTK Query', 'Formik', 'Yup', 'react-i18next'] },
-      { label: 'Auth & Security', skills: ['JWT', 'OAuth 2.0', '2FA', 'Refresh Token Rotation', 'Session Management', 'Rate Limiting', 'Middleware'] },
-      { label: 'Libraries', skills: ['React Router v6', 'TanStack Table', 'Recharts', 'Framer Motion', 'react-dnd', 'dayjs'] },
-    ],
+  sash: {
+    title: 'Sash reads what you type like a shell',
+    body: 'A Bash-like Unix shell in C, built as a 42 team project: pipes, redirections, heredocs, variables and signals. Below is its original lexer and syntax analyser, compiled to WebAssembly.',
+    demo: {
+      input: 'Type a command line',
+      presets: ['cat < in.txt | grep "$USER" >> out.txt', 'cat << EOF | wc -l', "echo '$HOME' $HOME", 'ls | | wc', 'echo "unclosed'],
+      ok: 'Valid. Sash would run this line.', empty: 'Type a command to see its tokens.', loading: 'Loading the lexer…',
+      failed: 'The lexer could not load. Reload the page to try again.',
+      types: { space: 'space', pipe: 'pipe', variable: 'variable', word: 'word', quote: 'quote', redirect: 'redirect', heredoc: 'heredoc', wildcard: 'wildcard' },
+    },
   },
-
+  checks: {
+    title: 'This page tests itself',
+    pending: 'Running the checks in your browser…',
+    passed: '{ok} of {n} checks passed in your browser, in {ms} ms.',
+    failed: '{bad} of {n} checks failed in your browser.',
+    body: 'They cover the code behind the demos above, including the cases from Sentinel’s own test file.',
+    again: 'Run them again', source: 'Read the checks', show: 'Show every check',
+    ok: 'passed', bad: 'failed',
+    groups: { citations: 'Citations', webhooks: 'Webhooks', shell: 'Shell', maze: 'Maze' },
+  },
+  other: {
+    title: 'Also built',
+    items: {
+      sentra: { name: 'Sentra', text: 'Desktop meeting assistant built for a hiring challenge. Transcribes offline with whisper.cpp or in the cloud, then answers questions about the transcripts through Claude.' },
+      cub3d: { name: 'cub3D', text: 'The raycaster at the top of this page. Built in C by a team of two.' },
+      transcendence: { name: 'ft_transcendence', text: 'Real-time multiplayer Pong with matchmaking, chat, OAuth and two-factor sign-in. Built by a team of four at 1337.' },
+      irc: { name: 'IRC server', text: 'Handles many clients at once over raw non-blocking sockets, with no networking library. 42 team project.' },
+      inception: { name: 'Inception', text: 'Nginx, WordPress and MariaDB over TLS, each image built from a hand-written Dockerfile.' },
+      cve: { name: 'CVE Vulnerability Analyzer', text: 'Pulls vulnerability records from the US national database and turns them into a table you can filter.' },
+    },
+  },
   experience: {
-    title: 'Work Experience',
-    subtitle: 'My professional journey and key accomplishments.',
-    achievementsLabel: 'Key achievements:',
-    logoAlt: 'logo',
-    items: {
-      imense: {
-        position: 'Frontend Developer',
-        company: "Im'enSe",
-        location: 'Tangier, Morocco',
-        period: 'Aug 2024 – Oct 2026',
-        description: 'Built QHSE-sector web applications with React 18 and TypeScript.',
-        scale: '138 merged pull requests over 26 months, across roughly 1,500 files.',
-        achievements: [
-          'Owned the end-to-end test suite. 109 Cypress specs covering roughly a thousand assertions, running against both mocked network and a live dev backend, plus a Playwright suite of 133 tests using route mocking and role-based selectors',
-          'Hardened the Cypress CI workflow with a concurrency group so parallel runs stopped corrupting the shared test backend',
-          'Built the RTK Query data layer: 13 API modules with tag-based cache invalidation across 17 files',
-          'Introduced CSS-variable design tokens into the Tailwind config, which became the colour system across 450+ component files',
-          'Built a feature-level component set from Figma specs on top of the internal design system — form fields, status badges, KPI and data cards — shown in an in-app playground route. The status badge was promoted into the shared core library and imported by six screens',
-          'Developed and maintained 30+ React 18 modules using TypeScript, Redux Toolkit, and RTK Query in production',
-          "Added route-level code splitting across the app's route files, a lazy-loading image component with blur placeholders, and a cache-key fix that stopped filtered result sets collapsing into a single entry",
-          'Resolved non-deterministic hook ordering bugs and optimistic UI timing issues through precise cache lifecycle management',
-          'Worked across ~1,500 translation keys in 7 locales, 94 custom hooks and 1,538 typed interfaces across 465 files; collaborated with backend on REST API contracts and payload design',
-        ],
-      },
-      freelance: {
-        position: 'Freelance Web Developer',
-        company: 'Independent',
-        location: 'Remote',
-        period: 'Dec 2022 – Aug 2024',
-        description:
-          'Web applications for direct clients, remote and solo, alongside the 1337 curriculum. Owned scoping through deployment. Client-owned code, nothing public.',
-        scale: '',
-        achievements: [] as string[],
-      },
-    },
-  },
-
-  projects: {
-    title: 'Projects',
-    featured: 'Featured',
-    filters: {
-      all: 'All',
-      personal: 'Personal Project',
-      web: 'Web Development',
-      systems: 'System Programming',
-      devops: 'DevOps',
-      graphics: 'Graphics Programming',
-      security: 'Security',
-    },
-    liveDemo: 'Demo',
-    challengeLabel: 'The hard part:',
-    repo: 'GitHub',
-    filterAria: 'Filter projects by category',
-    items: {
-      billing: {
-        title: 'billing-service',
-        impact: 'Stripe subscription billing, deployed',
-        description:
-          'Webhook-driven billing where Stripe is the source of truth and the database is a read model. Idempotency through a unique constraint on the event id, written inside the same transaction as the state change. The test suite fires 8 copies of one webhook concurrently and asserts exactly one is processed. A Playwright run covers the pricing page through Stripe Checkout to an active account.',
-        challenge:
-          '',
-      },
-      transcendence: {
-        title: 'ft_transcendence — Multiplayer Platform',
-        impact: 'Real-time multiplayer gaming platform',
-        description:
-          '42 Network project. Architected full-stack end-to-end: Next.js frontend, NestJS REST API, PostgreSQL/Prisma backend. Implemented JWT auth with OAuth 2.0, 2FA, refresh token rotation, rate limiting, and guard middleware. Engineered real-time multiplayer with Socket.io, matchmaking, and full chat system with public/private channels. Containerized with Docker Compose.',
-        challenge:
-          'Keeping game state and chat in sync in real time over Socket.io, behind JWT, OAuth 2.0 and 2FA authentication.',
-      },
-      sentinel: {
-        title: 'Sentinel — RAG & AI agent platform',
-        impact: 'Open-source document intelligence with measured quality',
-        description:
-          'Answers questions in French or English from an organisation\'s documents, with every quote verified against its source (hybrid pgvector + full-text search, rank fusion). A LangGraph agent calls domain tools and pauses write actions until a person approves them. Documents arrive by upload, watched folder or HMAC-signed webhooks and are indexed, extracted and checked against alert rules. Tools are exposed through an MCP server. Domains are plug-in packs (IT operations, QHSE). Evaluated on 80 golden items for a local Qwen model and the Gemini free tier; runs at zero cost.',
-        challenge:
-          'Keeping a small local model grounded: refusing when the documents do not answer, and proving each citation instead of trusting the model.',
-      },
-      sentra: {
-        title: 'Sentra — Meeting Intelligence',
-        impact: 'AI-powered meeting intelligence desktop app',
-        description:
-          'Dual-pipeline Electron desktop app: offline local Whisper inference + cloud AssemblyAI diarization. Node.js backend for audio chunking, model orchestration, and streaming JSON updates to React UI. Claude API for transcript-grounded research chat; packaged via Electron Builder with GitHub Actions CI/CD.',
-        challenge:
-          'Running offline Whisper inference and cloud diarization side by side, and streaming both into a single React UI.',
-      },
-      irc: {
-        title: 'IRC Server',
-        impact: 'Multi-client IRC server implementation',
-        description:
-          'IRC server written to protocol in C++98 with no networking library: raw sockets, non-blocking I/O, concurrent multi-client handling, per-channel state, operator commands, and partial-message buffering across reads.',
-        challenge:
-          'Reassembling partial messages across non-blocking reads for many clients at once, with no networking library.',
-      },
-      sash: {
-        title: 'Sash — Unix Shell',
-        impact: 'Bash-like shell with pipes, redirection & signals',
-        description:
-          'A Bash-like Unix shell written in C. Implements command execution, built-ins (cd, echo, pwd, export, exit), input/output redirection (<, >, >>, <<), pipelines, environment variable expansion, and Unix signal handling (Ctrl+C/Ctrl+\\/Ctrl+D).',
-        challenge:
-          'Matching Bash behaviour for pipelines, redirections, heredocs and signals while managing child processes by hand.',
-      },
-      cve: {
-        title: 'CVE Vulnerability Analyzer',
-        impact: 'Security data tooling over the NVD CVE database',
-        description:
-          'A Python tool that fetches Common Vulnerabilities and Exposures (CVE) data from the National Vulnerability Database (NVD), filters and processes it with pandas, and surfaces vulnerability descriptions for analysis.',
-        challenge:
-          'Turning raw NVD API responses into a clean, filterable pandas dataset.',
-      },
-      inception: {
-        title: 'Inception',
-        impact: 'Containerized web application infrastructure',
-        description:
-          'Docker-based multi-container infrastructure with Nginx, WordPress, and MariaDB. Custom Dockerfiles only — no pre-built images. TLS via self-signed certificates.',
-        challenge:
-          'Building every image from a hand-written Dockerfile and wiring Nginx, WordPress and MariaDB together over TLS.',
-      },
-      cub3d: {
-        title: 'Cub3D',
-        impact: '3D graphics engine with raycasting',
-        description:
-          'First-person 3D raycaster in C using miniLibX. Implements DDA algorithm for wall rendering, texture mapping, and player collision detection.',
-        challenge:
-          'Implementing DDA raycasting and texture mapping in C on top of a minimal graphics library.',
-      },
-    },
-  },
-
-  education: {
-    title: 'Education',
-    subtitle: 'My academic background and the programmes that shaped my skills.',
-    items: [
-      {
-        school: '42 Paris',
-        degree: 'IT Architecture Expert (“Expert en architecture informatique”), RNCP level 7 title — RNCP 39774',
-        period: 'Since Nov 2026',
-        location: 'Paris, France',
-        description:
-          'Preparing RNCP 39774, “Expert en architecture informatique”. Software architecture, systems, networking, data architecture. Level 14 reached; work-experience requirement validated; eligible for a 24-month apprenticeship contract.',
-      },
-      {
-        school: '1337 Coding School — 42 Network',
-        degree: 'Software Engineering Program',
-        period: '2022 – Oct 2026',
-        location: 'Khouribga, Morocco',
-        description:
-          'Systems and network programming in C/C++, algorithms, web architecture, relational databases. Peer-learning, code review and project-based assessment, no lectures.',
-      },
-      {
-        school: 'Chouaïb Doukkali University',
-        degree: "Associate's Degree in English Studies",
-        period: '2022 – 2023',
-        location: 'El Jadida, Morocco',
-        description: '',
-      },
+    title: '26 months in production at Im’enSe',
+    place: 'Front-end developer, Belgian QHSE software company. Aug 2024 to Oct 2026, working in English.',
+    figures: [
+      { value: '138', label: 'pull requests merged after review' },
+      { value: '109', label: 'Cypress specs owned' },
+      { value: '133', label: 'Playwright tests in CI' },
+      { value: '7', label: 'languages in production' },
     ],
+    points: [
+      { head: 'Owned the end-to-end tests.', text: 'They ran against both a mocked network and a live back-end. I also stopped parallel CI runs from corrupting the shared test data.' },
+      { head: 'Built the data layer.', text: '13 RTK Query modules with tag-based cache invalidation, and REST contracts agreed with the back-end team.' },
+      { head: 'Introduced design tokens.', text: 'They became the colour system for more than 450 component files.' },
+      { head: 'Fixed the bugs that hide.', text: 'A cache key that merged different filtered results, hooks that ran in an unstable order, and optimistic updates that landed too early.' },
+      { head: 'Shipped features.', text: 'More than 30 React modules in TypeScript. One of my components was promoted to the shared library.' },
+    ],
+    before: 'Before that',
+    freelance: 'Freelance web developer, Dec 2022 to Aug 2024. Websites and web apps for direct clients, from scoping to deployment, alongside my studies. The code belongs to the clients.',
   },
-
-  contact: {
-    title: 'Get in Touch',
-    subtitle: 'Recruiting for a January 2027 apprenticeship? I would be glad to talk.',
-    sendEmail: 'Send an email',
-    infoTitle: 'Contact information',
-    emailLabel: 'Email',
-    phoneLabel: 'Phone',
-    locationLabel: 'Location',
-    location: 'Île-de-France (Argenteuil, 95)',
-    languagesLabel: 'Languages',
+  background: {
+    title: 'Background',
+    schools: [
+      { name: '42 Paris', when: 'Since Nov 2026', text: 'Preparing “Expert en architecture informatique”, a level 7 title (RNCP 39774). Level 14, internship requirement validated, eligible for a 24-month apprenticeship.' },
+      { name: '1337, 42 Network', when: '2022 to Oct 2026', text: 'Khouribga, Morocco. Systems and network programming, algorithms and databases, learned through projects and peer review, with no lectures.' },
+      { name: 'Chouaïb Doukkali University', when: '2022 to 2023', text: 'El Jadida, Morocco. DEUG in English studies.' },
+    ],
+    skillsTitle: 'What I work with',
+    skills: [
+      { label: 'AI', items: 'RAG, LangGraph, MCP, LLM evaluation, Ollama, Claude API, Gemini API, whisper.cpp' },
+      { label: 'Back-end', items: 'Python, FastAPI, SQLAlchemy, Node.js, NestJS, Express, REST, WebSockets, C, C++98' },
+      { label: 'Data', items: 'PostgreSQL, pgvector, SQL, Prisma, MySQL, MongoDB' },
+      { label: 'Front-end', items: 'TypeScript, React, Next.js, Redux Toolkit, RTK Query, Tailwind CSS, Electron' },
+      { label: 'Testing', items: 'Playwright, Cypress, Vitest, Jest, React Testing Library, network mocking' },
+      { label: 'Delivery', items: 'Docker, GitHub Actions, Nginx, Vercel, Railway, Linux servers' },
+      { label: 'Security', items: 'JWT, OAuth 2.0, two-factor sign-in, refresh token rotation, rate limiting' },
+    ],
+    languagesTitle: 'Languages',
     languages: [
-      { name: 'Arabic', level: 'Native' },
-      { name: 'English', level: 'Fluent, working language (C1)' },
-      { name: 'French', level: 'A2, in progress' },
+      { name: 'Arabic', level: 'native' },
+      { name: 'English', level: 'C1, working language' },
+      { name: 'French', level: 'A2, improving' },
     ],
-    fallback: {
-      title: 'Email or phone',
-      body: 'The contact form is not available right now. The quickest way to reach me is directly:',
-      call: 'Call me',
-    },
-    connect: 'Connect with me',
+  },
+  contact: {
+    title: 'Hiring an apprentice for January 2027?',
+    body: 'Write or call. I’m based in Argenteuil (95) and can work anywhere in Île-de-France.',
     form: {
-      title: 'Send me a message',
-      name: 'Name',
-      namePlaceholder: 'Your name',
-      email: 'Email',
-      emailPlaceholder: 'your.email@example.com',
-      subject: 'Subject',
-      subjectPlaceholder: 'What is this regarding?',
-      message: 'Message',
-      messagePlaceholder: 'Your message here…',
-      send: 'Send message',
-      sending: 'Sending…',
-      sent: 'Message sent!',
-      failed: 'Failed to send',
-      errors: {
-        nameRequired: 'Name is required',
-        emailRequired: 'Email is required',
-        emailInvalid: 'Email is invalid',
-        subjectRequired: 'Subject is required',
-        messageRequired: 'Message is required',
-      },
-      toastFix: 'Please fix the errors in the form',
-      toastSuccess: 'Message sent successfully!',
-      toastError: 'Failed to send message. Please try again or email me directly.',
+      name: 'Your name', email: 'Your email', subject: 'Subject', message: 'Message',
+      send: 'Send message', sending: 'Sending…', sent: 'Message sent. I’ll reply by email.',
+      error: 'The message was not sent. Try again, or email me directly.',
     },
   },
-
-  footer: {
-    tagline:
-      'Software engineer: reliable back-ends, AI tools, and the tests that prove they work.',
-    quickLinks: 'Quick links',
-    contact: 'Contact',
-    copyright: '© 2026 Youssef Sahih — Software Engineer',
-    builtBy: 'Designed & built by Youssef Sahih',
-    scrollTop: 'Scroll to top',
-  },
-
-  notFound: {
-    title: 'Lost in Space',
-    body: 'The page you are looking for might have been moved, deleted, or perhaps never existed in this universe.',
-    home: 'Return home',
-  },
+  footer: { source: 'Source code of this site' },
+  notFound: { title: 'Dead end', body: 'There is no page at this address.', home: 'Back to the start' },
 };
 
 export type Dictionary = typeof en;

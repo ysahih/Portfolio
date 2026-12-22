@@ -1,37 +1,30 @@
 import '../globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
-import { ThemeProvider } from '../Contexts/ThemeContext';
-import { Inter, Syne, Bricolage_Grotesque } from 'next/font/google';
-import { Toaster } from 'react-hot-toast';
-import StarField from '../components/StarField';
-import CustomCursor from '../components/CustomCursor';
 import { locales, isLocale, SITE_URL, type Locale } from '../i18n/config';
 import { getDictionary } from '../i18n/get-dictionary';
-import { DictionaryProvider } from '../i18n/DictionaryContext';
-import { RESUME_DATA } from '../data/resume-data';
+import { PERSON } from '../data/links';
 
-const inter = Inter({
-  subsets: ['latin'],
+// One variable family, width and weight axes: wide for titles, normal for text.
+const archivo = localFont({
+  src: '../fonts/archivo.woff2',
+  weight: '100 900',
+  variable: '--archivo',
   display: 'swap',
-  preload: true,
-  fallback: ['system-ui', 'arial'],
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
 });
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: '800',
-  display: 'swap',
-  variable: '--font-syne',
-});
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6b73c' },
+    { media: '(prefers-color-scheme: dark)', color: '#2437e0' },
+  ],
+};
 
-// Display font for the hero name — distinctive, modern grotesque
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  display: 'swap',
-  variable: '--font-display',
-});
+// Applies a saved theme before first paint. Without one, the system decides.
+const THEME = `try{var t=localStorage.getItem('theme-v2');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
 // Only /fr and /en exist; any other first segment is a 404.
 export const dynamicParams = false;
@@ -49,8 +42,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
     metadataBase: new URL(SITE_URL),
     title: meta.title,
     description: meta.description,
-    keywords: ['alternance', 'apprentissage', 'React', 'TypeScript', 'Next.js', 'Cypress', 'Playwright', 'frontend', 'fullstack', 'QA automation', 'Paris', '42 Paris'],
-    authors: [{ name: RESUME_DATA.name }],
+    authors: [{ name: PERSON.name }],
     alternates: {
       canonical: url,
       languages: {
@@ -62,7 +54,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
     openGraph: {
       type: 'profile',
       url,
-      siteName: RESUME_DATA.name,
+      siteName: PERSON.name,
       locale: meta.ogLocale,
       alternateLocale: params.lang === 'fr' ? ['en_US'] : ['fr_FR'],
       title: meta.title,
@@ -94,47 +86,32 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: RESUME_DATA.name,
+    name: PERSON.name,
     url: `${SITE_URL}/${lang}`,
-    image: `${SITE_URL}${RESUME_DATA.avatarUrl}`,
+    image: `${SITE_URL}${PERSON.photo}`,
     description: dict.meta.description,
-    jobTitle: dict.meta.jobTitle,
-    address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75017', addressCountry: 'FR' },
-    email: RESUME_DATA.contact.email,
-    telephone: RESUME_DATA.contact.tel.replace(/\s/g, ''),
+    jobTitle: 'Software Engineer',
+    address: { '@type': 'PostalAddress', addressLocality: 'Argenteuil', postalCode: '95100', addressCountry: 'FR' },
+    email: PERSON.email,
+    telephone: PERSON.telHref.slice(4),
     knowsLanguage: ['ar', 'en', 'fr'],
+    affiliation: { '@type': 'EducationalOrganization', name: '42 Paris' },
     alumniOf: { '@type': 'EducationalOrganization', name: '1337 Coding School (42 Network)' },
     sameAs: [
       'https://github.com/ysahih',
       'https://www.linkedin.com/in/youssef-sahih/',
       'https://x.com/uc3f02',
     ],
-    knowsAbout: ['React', 'Next.js', 'TypeScript', 'Cypress', 'Playwright', 'NestJS', 'Node.js', 'PostgreSQL', 'Docker'],
+    knowsAbout: ['Python', 'FastAPI', 'PostgreSQL', 'RAG', 'LLM agents', 'TypeScript', 'React', 'Playwright', 'C'],
   };
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} className={archivo.variable} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body
-        className={`${inter.className} ${syne.variable} ${bricolage.variable} antialiased`}
-        style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}
-      >
-        <StarField />
-        {/* Calms the starfield below the hero so every section's text stays readable */}
-        <div className="content-veil" aria-hidden />
-        <CustomCursor />
-        <ThemeProvider>
-          <DictionaryProvider locale={lang} dict={dict}>
-            <Toaster position="top-right" />
-            {children}
-          </DictionaryProvider>
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

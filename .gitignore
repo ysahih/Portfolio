@@ -4,3 +4,7 @@ node_modules
 .env
 .env*.local
 .env.local
+tsconfig.tsbuildinfo
+test-results
+playwright-report
+.DS_Store

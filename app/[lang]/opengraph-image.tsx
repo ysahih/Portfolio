@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { locales, isLocale } from '../i18n/config';
 import { getDictionary } from '../i18n/get-dictionary';
@@ -14,49 +16,31 @@ export async function generateImageMetadata({ params }: { params: { lang: string
   return [{ id: 'og', size, contentType, alt: getDictionary(lang).meta.ogAlt }];
 }
 
-/* Generated at build time, in the site's night-ink / saffron palette. */
+const [YELLOW, BLUE, DEEP, PAPER, INK] = ['#f6b73c', '#2437e0', '#1422a0', '#f6f6fa', '#121442'];
+
+/* The corridor from the hero: ceiling, floor and walls drawn in perspective. */
 export default function OpengraphImage({ params }: { params: { lang: string } }) {
   const lang = isLocale(params.lang) ? params.lang : 'fr';
   const { meta } = getDictionary(lang);
+  const font = readFileSync(join(process.cwd(), 'app/fonts/archivo-black.woff'));
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '72px 80px',
-          background: 'radial-gradient(circle at 85% 15%, #1d1a2e 0%, #0a0c16 60%)',
-          color: '#eceef5',
-          fontFamily: 'sans-serif',
-        }}
-      >
-        <div style={{ display: 'flex', fontSize: 28, color: '#f2b544', letterSpacing: 4 }}>SAHIH.CODES</div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 104, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>Youssef Sahih</div>
-          <div style={{ fontSize: 46, marginTop: 24, color: '#a3a9bc' }}>{meta.ogRole}</div>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 22 }}>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 30,
-              color: '#f2b544',
-              padding: '14px 26px',
-              borderRadius: 999,
-              border: '2px solid rgba(242,181,68,0.35)',
-              background: 'rgba(242,181,68,0.10)',
-            }}
-          >
-            {meta.ogTagline}
-          </div>
-          <div style={{ display: 'flex', fontSize: 26, color: '#7a8098' }}>138 PRs · 109 Cypress · 133 Playwright</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: PAPER, color: INK, fontFamily: 'Archivo' }}>
+        <svg width="1200" height="330" viewBox="0 0 1200 330" style={{ position: 'absolute', top: 0, left: 0 }}>
+          <rect width="1200" height="180" fill={YELLOW} />
+          <path d="M0 0 430 130V230L0 330Z" fill={BLUE} />
+          <path d="M1200 0 770 130V230L1200 330Z" fill={DEEP} />
+          <path d="M430 130H540V230H430ZM660 130H770V230H660Z" fill={DEEP} />
+          <path d="M540 150H660V210H540Z" fill={BLUE} />
+        </svg>
+        <div style={{ position: 'absolute', left: 64, bottom: 52, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 126, letterSpacing: -5, lineHeight: 1 }}>Youssef Sahih</div>
+          <div style={{ fontSize: 38, marginTop: 22 }}>{meta.ogRole}</div>
+          <div style={{ fontSize: 30, marginTop: 10, color: BLUE }}>{meta.ogLine}</div>
         </div>
       </div>
     ),
-    size
+    { ...size, fonts: [{ name: 'Archivo', data: font, weight: 400 }] }
   );
 }

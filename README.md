@@ -1,91 +1,42 @@
-# sahih.codes — Youssef Sahih
+# sahih.codes
 
-Personal portfolio, bilingual French / English, aimed at French apprenticeship (alternance) recruiters.
-Live at [sahih.codes](https://sahih.codes) — `/fr` is the default, `/en` is the English version.
+Portfolio of Youssef Sahih, in French (`/fr`, default) and English (`/en`).
 
-## Stack
+The page runs the work instead of describing it:
 
-- Next.js 14 (App Router), TypeScript, Tailwind CSS
-- Framer Motion for animation, lucide-react for icons
-- Resend for the contact form (optional, see below)
-- No i18n library: typed dictionaries + static `/fr` and `/en` routes
+| On the page | What runs | Where |
+| --- | --- | --- |
+| Maze in the header | [cub3D](https://github.com/ysahih/cub3D), C, compiled to WebAssembly | `wasm/cub3d_host.c`, `app/components/Maze.tsx` |
+| Shell line | Lexer and syntax analyser of [Sash](https://github.com/ysahih/Sash), C, compiled to WebAssembly | `wasm/sash_host.c`, `app/components/ShellLexer.tsx` |
+| Citation check | TypeScript port of [Sentinel](https://github.com/ysahih/Sentinel)'s `citations.py` | `app/lib/citations.ts` |
+| Webhook race | Model of the race handled by [billing-service](https://github.com/ysahih/billing-service) | `app/lib/race.ts` |
+| Self-test | 23 checks on the code above, run in the visitor's browser | `app/lib/checks.ts` |
 
-## How it is organised
-
-| Path | What it holds |
-| --- | --- |
-| `app/[lang]/layout.tsx` | Root layout per locale: `<html lang>`, metadata, hreflang alternates, JSON-LD |
-| `app/[lang]/page.tsx` | The single page, prerendered for `fr` and `en` |
-| `app/[lang]/opengraph-image.tsx` | Generated 1200×630 social preview image, one per locale |
-| `app/i18n/dictionaries/en.ts` | English text. Also defines the `Dictionary` type |
-| `app/i18n/dictionaries/fr.ts` | French text. Must match the English shape (TypeScript enforces it) |
-| `app/data/resume-data.ts` | Locale-neutral data: links, tech stacks, contact details, CV file paths |
-| `app/api/contact/route.ts` | Contact form endpoint (Resend) |
-| `middleware.ts` | Redirects `/` and unprefixed paths to `/fr` |
-| `app/sitemap.ts`, `app/robots.ts` | `sitemap.xml` (with hreflang) and `robots.txt` |
-
-To change any visible text, edit **both** dictionaries.
-
-## Local development
+## Commands
 
 ```bash
 npm install
-cp .env.example .env.local   # optional, only needed for the contact form
-npm run dev                  # http://localhost:3000 → redirects to /fr
-npm run build && npm run lint
+npm run dev         # http://localhost:3000
+npm run typecheck && npm run lint
+npx playwright install chromium && npm test
+npm run wasm        # rebuild public/wasm from the C repositories (needs git and zig)
 ```
 
-### Contact form
+The `.wasm` files are committed, so a normal build does not need zig.
 
-The form posts to `app/api/contact/route.ts`, which sends the message through [Resend](https://resend.com).
+### How the C runs unmodified
 
-- `RESEND_API_KEY` set at **build time** → the form is shown.
-- Not set → the form is hidden and replaced by email / phone buttons, so visitors never see a form that cannot deliver.
+`wasm/shim/MLX42` declares the few MLX42 functions cub3D calls, and `cub3d_host.c` implements them on a pixel buffer. The map is served through a small `open`/`read`. `mlx_loop` must never return, because the game's state lives on the stack of `main`; here it calls a JavaScript function that throws, which leaves that stack in place, and each animation frame then calls the registered hooks. The only edit to the source is the absolute path of the MLX42 include.
 
-With Resend's shared sender (`onboarding@resend.dev`), mail is only delivered to the address that owns the Resend account. Verify a domain in Resend and set `CONTACT_FROM_EMAIL` to send from your own address.
+## Editing
 
----
+- Text: `app/i18n/dictionaries/en.ts` and `fr.ts` (TypeScript checks that both have the same shape).
+- Links, stacks, contact details, CV paths: `app/data/links.ts`.
+- CVs: `public/cv.pdf` (French) and `public/resume.pdf` (English).
+- Maze map: `MAP` in `app/lib/wasm.ts`. Colours: `LOOKS` in `app/components/Maze.tsx` and the variables at the top of `app/globals.css`.
 
-## Manual to-do list (things code cannot do)
+## Contact form
 
-### 1. CV files
+Set `RESEND_API_KEY` at build time to show the form (see `.env.example`). Without it, only the email and phone links appear.
 
-- [ ] Put the French CV at `public/cv.pdf` and the English one at `public/resume.pdf`.
-      Both download buttons in the hero link to these exact paths.
-- [ ] Check that both PDFs match the site: Paris 17e, +33 7 52 93 53 14, Im'enSe ended Oct 2026,
-      42 Paris since Nov 2026, alternance from January 2027.
-- [ ] Commit them (`git add public/cv.pdf public/resume.pdf`). Files that are not committed are not deployed.
-
-### 2. GitHub profile
-
-- [ ] Profile → Edit profile → **Location**: `Paris, France`.
-- [ ] Optional bio: `React/TypeScript developer · 42 Paris · Seeking an apprenticeship (alternance) from January 2027`.
-
-### 3. Repository descriptions
-
-Repo page → ⚙️ next to **About** → paste the description, add the website and topics.
-
-**`sentra-challenge`**
-
-> Electron desktop app for meeting intelligence: offline transcription with whisper.cpp and cloud diarization with AssemblyAI side by side, plus a Claude-powered chat grounded in the transcript. React + TypeScript UI, Node.js backend, packaged with Electron Builder and GitHub Actions.
-
-Topics: `electron` `react` `typescript` `nodejs` `whisper-cpp` `assemblyai` `claude-api` `github-actions`
-
-**`CVE-Vulnerability-Analyzer`**
-
-> Python tool that fetches CVE records from the NIST National Vulnerability Database (NVD) API, filters and processes them with pandas, and surfaces vulnerability descriptions for analysis.
-
-Topics: `python` `cve` `nvd` `pandas` `cybersecurity` `vulnerability-analysis`
-
-### 4. Hosting (Vercel)
-
-- [ ] If you want the contact form: add `RESEND_API_KEY` (and optionally `CONTACT_FROM_EMAIL`) under Project → Settings → Environment Variables, then redeploy. The page is static, so the key is read at build time.
-- [ ] After deploying, check that `https://sahih.codes/` redirects to `/fr`, and share `/fr` or `/en` links depending on the recipient.
-
-### 5. Elsewhere
-
-- [ ] LinkedIn: location set to Paris, and the Im'enSe role marked as ended in October 2026, so it matches the site.
-
----
-
-Contact: [youssefsahih9@gmail.com](mailto:youssefsahih9@gmail.com) · [LinkedIn](https://linkedin.com/in/youssef-sahih) · [GitHub](https://github.com/ysahih)
+The Archivo typeface is under the SIL Open Font License (`app/fonts/OFL.txt`).
