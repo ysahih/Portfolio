@@ -1,9 +1,10 @@
 import { checkQuote, normalize } from './citations';
 import { runRace } from './race';
+import { applied, execute, loadWorkflow, outputOf, type Decision } from './workflow';
 import { compile, lex, startMaze, KEYS } from './wasm';
 
 /* The checks this page runs on itself, in the visitor's browser. */
-export type Group = 'citations' | 'webhooks' | 'shell' | 'maze';
+export type Group = 'citations' | 'webhooks' | 'shell' | 'maze' | 'automation';
 export type Check = { group: Group; name: string; ok: boolean };
 
 /* Same source and cases as Sentinel's tests/unit/retrieval/test_citations.py */
@@ -37,6 +38,17 @@ export async function runChecks(): Promise<Check[]> {
   check('webhooks', 'insert-first: 200 races of 8, one invoice each', () => seeds.every((seed) => runRace('insert-first', { seed }).invoices === 1));
   check('webhooks', 'insert-first: still one invoice when the first delivery crashes', () => seeds.every((seed) => runRace('insert-first', { seed, crash: true }).invoices === 1));
   check('webhooks', 'check-first really is broken: it double-processes', () => seeds.some((seed) => runRace('check-first', { seed }).invoices > 1));
+
+  const w2 = await loadWorkflow().catch(() => null);
+  const changes = (d: Decision) => {
+    if (!w2) throw new Error('no workflow');
+    const paused = execute(w2);
+    if (!paused.waiting || outputOf(paused, 'Relay decision')) throw new Error('acted before asking');
+    return applied(execute(w2, paused, d));
+  };
+  check('automation', 'stops and asks before anything changes, then applies an approval', () => changes('approve') === 1);
+  check('automation', 'changes nothing after a rejection', () => changes('reject') === 0);
+  check('automation', 'treats silence as a rejection', () => changes('timeout') === 0);
 
   const sash = await compile('sash').catch(() => null);
   const line = (s: string) => { if (!sash) throw new Error('no wasm'); return lex(sash, s); };

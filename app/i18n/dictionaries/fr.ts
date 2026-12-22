@@ -26,6 +26,7 @@ const raw: Dictionary = {
       { term: 'Je cherche', value: 'Une alternance de 24 mois' },
       { term: 'Début', value: 'Janvier 2027' },
       { term: 'Rythme', value: '2 semaines en entreprise, 1 semaine à l’école' },
+      { term: 'École', value: 'Sans frais, 42 Paris est gratuite' },
       { term: 'Lieu', value: 'Paris et Île-de-France' },
     ],
   },
@@ -39,7 +40,7 @@ const raw: Dictionary = {
   },
   work: {
     title: 'Ne lisez pas mes projets. Lancez-les.',
-    intro: 'Trois projets, réduits chacun à leur partie difficile. Changez les entrées et essayez de les casser.',
+    intro: 'Quatre réalisations, réduites chacune à leur partie difficile. Changez les entrées et essayez de les mettre en défaut.',
     code: 'Code', demo: 'Démo en ligne',
   },
   sentinel: {
@@ -63,6 +64,23 @@ const raw: Dictionary = {
       short: 'Refusée. Trop courte pour prouver quoi que ce soit.',
       missing: 'Refusée. La source ne dit jamais~:',
       port: 'La même vérification que citations.py dans Sentinel, portée en TypeScript.',
+    },
+  },
+  automation: {
+    title: 'L’agent demande. Vous décidez.',
+    body: 'Quatre workflows n8n relient Sentinel à une boîte mail, un tableur, la messagerie de l’équipe et un résumé hebdomadaire. Dans celui-ci, un incident lance l’agent, et tout ce qu’il veut modifier attend une personne. Ici, cette personne, c’est vous.',
+    note: 'n8n est auto-hébergé et utilise deux jetons aux droits séparés. Sans réponse, c’est non~: l’action est refusée après 60 minutes.',
+    demo: {
+      canvas: 'Le workflow n8n, avec le chemin déjà parcouru en surbrillance',
+      loading: 'Chargement du workflow…', failed: 'Le workflow n’a pas pu être chargé. Rechargez la page pour réessayer.',
+      paused: 'En pause sur', node: 'En cours',
+      needed: 'Validation demandée pour l’incident', wants: 'L’agent veut faire cette modification~:',
+      approve: 'Approuver', reject: 'Refuser', ignore: 'Ne pas répondre',
+      approved: 'Alerte créée, parce que vous l’avez approuvée.',
+      rejected: 'Rien n’a changé. Le refus a été enregistré.',
+      timedOut: 'Rien n’a changé. Sans réponse après 60 minutes, le workflow a refusé.',
+      again: 'Relancer',
+      note: 'La page exécute le fichier du workflow tel qu’il est dans le dépôt. Les réponses de Sentinel sont simulées.',
     },
   },
   billing: {
@@ -97,7 +115,7 @@ const raw: Dictionary = {
     body: 'Elles couvrent le code des démos ci-dessus, avec les cas du fichier de tests de Sentinel.',
     again: 'Les relancer', source: 'Lire les vérifications', show: 'Afficher toutes les vérifications',
     ok: 'réussi', bad: 'échoué',
-    groups: { citations: 'Citations', webhooks: 'Webhooks', shell: 'Shell', maze: 'Labyrinthe' },
+    groups: { citations: 'Citations', webhooks: 'Webhooks', shell: 'Shell', maze: 'Labyrinthe', automation: 'Workflow n8n' },
   },
   other: {
     title: 'Autres projets',
@@ -134,11 +152,12 @@ const raw: Dictionary = {
     schools: [
       { name: '42 Paris', when: 'Depuis nov. 2026', text: 'Préparation du titre «~Expert en architecture informatique~», niveau 7 (RNCP 39774). Niveau 14, expérience professionnelle validée, éligible à une alternance de 24 mois.' },
       { name: '1337, réseau 42', when: '2022 à oct. 2026', text: 'Khouribga, Maroc. Programmation système et réseau, algorithmique et bases de données, par projets et revue entre pairs, sans cours magistraux.' },
-      { name: 'Université Chouaïb Doukkali', when: '2022 à 2023', text: 'El Jadida, Maroc. DEUG d’études anglaises.' },
+      { name: 'Université Chouaïb Doukkali', when: '2019 à 2022', text: 'El Jadida, Maroc. DEUG d’études anglaises.' },
+      { name: 'Baccalauréat', when: '2019', text: 'Sciences Physiques (PC).' },
     ],
     skillsTitle: 'Mes outils',
     skills: [
-      { label: 'IA', items: 'RAG, LangGraph, MCP, évaluation de LLM, Ollama, API Claude, API Gemini, whisper.cpp' },
+      { label: 'IA', items: 'RAG, LangGraph, MCP, n8n, évaluation de LLM, Ollama, API Claude, API Gemini, whisper.cpp' },
       { label: 'Back-end', items: 'Python, FastAPI, SQLAlchemy, Node.js, NestJS, Express, REST, WebSockets, C, C++98' },
       { label: 'Données', items: 'PostgreSQL, pgvector, SQL, Prisma, MySQL, MongoDB' },
       { label: 'Front-end', items: 'TypeScript, React, Next.js, Redux Toolkit, RTK Query, Tailwind CSS, Electron' },

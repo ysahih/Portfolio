@@ -19,6 +19,7 @@ const gh = (repo: string) => `https://github.com/ysahih/${repo}`;
 
 export const PROJECTS = {
   sentinel: { repo: gh('Sentinel'), demo: 'https://sentinel-75wy.onrender.com/ui', stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'LangGraph', 'MCP', 'Ollama', 'Gemini', 'Docker'] },
+  automation: { repo: gh('Sentinel/tree/main/integrations/n8n'), stack: ['n8n', 'Docker', 'HMAC webhooks', 'Google Sheets', 'Discord', 'MCP'] },
   billing: { repo: gh('billing-service'), demo: 'https://billing-service-tau.vercel.app', stack: ['TypeScript', 'Next.js 15', 'PostgreSQL', 'Prisma', 'Stripe', 'Vitest', 'Playwright'] },
   sash: { repo: gh('Sash'), stack: ['C'] },
   cub3d: { repo: gh('cub3D'), stack: ['C', 'MLX42'] },

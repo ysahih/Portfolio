@@ -8,3 +8,6 @@ tsconfig.tsbuildinfo
 test-results
 playwright-report
 .DS_Store
+.claude
+AGENTS.md
+CLAUDE.md

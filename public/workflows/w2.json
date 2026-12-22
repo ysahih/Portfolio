@@ -1,0 +1,1252 @@
+{
+  "id": "sentinelW2Agent",
+  "name": "W2 · Incident to agent with approval",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## W2 · Incident to agent, with approval in chat\nStarts a Sentinel agent run for **one incident row**. When the agent proposes a write action, a person approves or rejects it from a link; the decision is relayed to Sentinel with the **approver** token, and the outcome is written back.\n\n* **Live:** *W2 · Incident sheet trigger (Google)* calls this workflow for each new row. The approval request goes to Discord or Slack; the outcome goes to the sheet and the chat.\n* **Test mode:** `POST /webhook/sentinel/w2-test` (header from *n8n webhook token*) with `{incident_id, pack}`. The response carries the approval links; opening a link answers with the outcome, or with the next approval request. If `NOTIFY_WEBHOOK_URL` is set, the request and the outcome are also posted there.\n* Without a decision within `APPROVAL_TIMEOUT_MINUTES` (default 60) the action is rejected.",
+        "width": 720,
+        "height": 280,
+        "color": 4
+      },
+      "id": "f6af688b-69b1-5f65-ac02-653baba06f07",
+      "name": "Note: overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sentinel/w2-test",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "fa9351b9-7212-5286-9208-a9e2ce815768",
+      "name": "Test request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "61f54a1b-349f-5175-8f55-9d8126509bcb",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "n8nWebhookToken",
+          "name": "n8n webhook token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "64f27f5a-c9fc-5b10-9b86-6ba14603e701",
+      "name": "From sheet trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One incident per run: from the test request body or from the sheet trigger workflow.\nconst fromTest = $('Test request').isExecuted;\nconst row = fromTest ? ($json.body || {}) : $json;\nconst incident = String(row.incident_id || '').trim();\nconst pack = String(row.pack || '').trim();\nconst reference = pack === 'qhse' ? 'the applicable procedure' : 'the applicable runbook';\nconst task = String(row.task || '').trim() ||\n  `Compare incident ${incident} with ${reference} and propose corrective actions. ` +\n  'If the comparison shows a gap that needs follow-up, raise an alert for it.';\nreturn { json: {\n  mode: fromTest ? 'test' : 'live',\n  incident_id: incident,\n  pack,\n  task,\n  problem: !incident ? 'the row has no incident_id' : !pack ? 'the row has no pack' : '',\n} };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "f332ff2d-0be6-5289-a31a-4efc407adbfb",
+      "name": "Incident row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6130f66c-1ff4-549d-9908-8bb89078311d",
+              "leftValue": "={{ !$json.problem }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "366bd6ce-e496-5579-bc25-06c68657d980",
+      "name": "Row complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Agent run\n**Start agent run** uses the **operator** token. The run is polled every 5 s for up to 20 minutes (Sentinel's own run limit) until it completes, fails or waits for approval.",
+        "width": 720,
+        "height": 120,
+        "color": 7
+      },
+      "id": "6f181a31-fb00-515c-9388-6b3a2768c6ad",
+      "name": "Note: run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SENTINEL_URL }}/packs/{{ $json.pack }}/agent/runs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ task: $json.task, wait: false }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "ec248042-ba9e-531a-abed-8112663fbb35",
+      "name": "Start agent run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sentinelOperator",
+          "name": "Sentinel operator"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "d8dd39c5-5892-511a-ae63-0389e5d29743",
+      "name": "Wait 5 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        200
+      ],
+      "webhookId": "3e31ff26-1536-50d7-a20b-e16feae8a0d5"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SENTINEL_URL }}/agent/runs/{{ $('Start agent run').first().json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "98629c6f-4363-5852-a35d-5ec99d94fa75",
+      "name": "Get run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sentinelOperator",
+          "name": "Sentinel operator"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fb55fda0-6070-53c5-8e09-1ee10a599d13",
+              "leftValue": "={{ $json.status === 'running' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b90300f5-c772-5b3e-845a-745fc2cff203",
+      "name": "Still running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6ffd0260-7963-5eaf-9bd1-ea118e9ef55b",
+              "leftValue": "={{ $runIndex < 240 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "7d23e90e-56eb-59f4-8165-bcb908d48abf",
+      "name": "Keep waiting?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cc8146dc-734d-5b03-a817-289f15ab2fcf",
+              "leftValue": "={{ $json.status === 'awaiting_approval' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "83d1fddc-4895-5b55-94cf-de8bab89257f",
+      "name": "Needs approval?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Approval in chat\n**Approval request** shows the tool and its exact arguments, with Approve and Reject links that resume **Wait for decision**. The links carry n8n's per-run resume token; link previews from chat apps are ignored (*Ignore Bots*). The decision is relayed with the **approver** token, so Sentinel records the reviewer as `n8n-approver`.",
+        "width": 1180,
+        "height": 120,
+        "color": 7
+      },
+      "id": "b5466c41-16b6-5130-abd2-72e0149f74a5",
+      "name": "Note: approval",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1880,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const run = $json;\nconst row = $('Incident row').first().json;\nconst action = run.pending_action || {};\nconst minutes = Number($env.APPROVAL_TIMEOUT_MINUTES || 60);\n// The resume URL already carries n8n's per-run token as a query parameter.\nconst resumeUrl = String($execution.resumeUrl);\nconst link = (decision) => `${resumeUrl}${resumeUrl.includes('?') ? '&' : '?'}decision=${decision}`;\nconst runUrl = `${$env.SENTINEL_PUBLIC_URL}/ui/${run.pack}/agent/${run.id}`;\nconst text = [\n  `**Approval needed** for incident ${row.incident_id} (${run.pack})`,\n  `The agent wants to call \\`${action.tool}\\` with:`,\n  '```json', JSON.stringify(action.arguments || {}, null, 2), '```',\n  action.reason ? `Why: ${String(action.reason).slice(0, 400)}` : '',\n  `Approve: ${link('approve')}`,\n  `Reject: ${link('reject')}`,\n  `Rejected automatically after ${minutes} min without a decision. Run: ${runUrl}`,\n].filter(Boolean).join('\\n');\nreturn { json: {\n  status: 'awaiting_approval',\n  incident_id: row.incident_id,\n  run_id: run.id,\n  run_url: runUrl,\n  action: { tool: action.tool, arguments: action.arguments || {}, reason: action.reason || '' },\n  approve_url: link('approve'),\n  reject_url: link('reject'),\n  timeout_minutes: minutes,\n  text,\n} };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "a371f6c0-a7e7-5533-b5f0-fc79e8aa3049",
+      "name": "Approval request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "45b44098-26ca-5688-9936-c13375bf305a",
+              "leftValue": "={{ $('Incident row').first().json.mode === 'test' || ($('Decision').isExecuted && $('Decision').last().json.via_link) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a023beda-3dc5-53b7-9afd-359f1607b3de",
+      "name": "Answer a request?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "da4f185a-0fc4-55f6-b765-99973f7b2cd0",
+      "name": "Respond with approval request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "df8ed85a-2a48-50ba-8faa-fcb887806756",
+              "leftValue": "={{ !!$env.NOTIFY_WEBHOOK_URL }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "7c29587e-f761-5813-b526-b1c5248d01a2",
+      "name": "Post to chat?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns this item's `text` into the body that the chosen chat expects.\n// NOTIFY_CHANNEL is \"discord\" (default) or \"slack\"; both take an incoming-webhook URL.\nconst text = String($json.text || '').slice(0, 1900);\nconst channel = String($env.NOTIFY_CHANNEL || 'discord').toLowerCase();\nreturn { json: { channel, payload: channel === 'slack' ? { text } : { content: text } } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "88387ed1-0d16-52e6-996c-f6a153d57933",
+      "name": "Approval message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NOTIFY_WEBHOOK_URL }}",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "9e96b2c9-df15-5d35-a7ed-22e31c08816f",
+      "name": "Post approval request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "GET",
+        "responseMode": "responseNode",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": "={{ Number($env.APPROVAL_TIMEOUT_MINUTES || 60) }}",
+        "resumeUnit": "minutes",
+        "options": {
+          "ignoreBots": true
+        }
+      },
+      "id": "990e3d13-3249-5207-afbf-1ac734a1a556",
+      "name": "Wait for decision",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3120,
+        200
+      ],
+      "webhookId": "13c73a4e-da6c-5d1c-b3c9-906f3fc247c3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Opened link: ?decision=approve|reject. Time limit reached: the Wait node resumes without a request.\nconst query = $json.query || {};\nconst viaLink = Boolean($json.headers);\nconst minutes = Number($env.APPROVAL_TIMEOUT_MINUTES || 60);\nconst approved = viaLink && query.decision === 'approve';\nlet comment;\nif (!viaLink) comment = `No decision within ${minutes} min: rejected automatically by n8n.`;\nelse if (approved) comment = 'Approved from the chat link relayed by n8n.';\nelse if (query.decision === 'reject') comment = 'Rejected from the chat link relayed by n8n.';\nelse comment = `Unknown decision ${JSON.stringify(query.decision || '')}: treated as a rejection.`;\nreturn { json: { approved, comment, via_link: viaLink, timed_out: !viaLink } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "cdfa4e6f-4140-513a-8cf8-fddbcc47f284",
+      "name": "Decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SENTINEL_URL }}/agent/runs/{{ $('Start agent run').first().json.id }}/approval",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ approved: $json.approved, comment: $json.comment, wait: true }) }}",
+        "options": {
+          "timeout": 1200000
+        }
+      },
+      "id": "222df837-0818-53b7-81bb-d292644c9b5f",
+      "name": "Relay decision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3600,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sentinelApprover",
+          "name": "Sentinel approver"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Outcome\n**Outcome** summarises the run: status, answer, write actions and how they ended, evidence and a link to the run in Sentinel's UI. It answers the pending request (test mode, or the approval link that was opened); in live mode it also sends the outcome to *W2 · Incident sheet (Google)* (when `INCIDENT_SHEET_ID` is set), which updates the incident's row. Both modes post it to the chat when `NOTIFY_WEBHOOK_URL` is set.",
+        "width": 1180,
+        "height": 120,
+        "color": 7
+      },
+      "id": "b0b05899-2775-5fa5-bc4f-746989d3269d",
+      "name": "Note: outcome",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1880,
+        410
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $('Incident row').first().json;\nconst run = $json;\nconst final = run.final || {};\nconst decision = $('Decision').isExecuted ? $('Decision').last().json : null;\nconst runUrl = run.id ? `${$env.SENTINEL_PUBLIC_URL}/ui/${run.pack}/agent/${run.id}` : '';\nconst changes = (final.changes || []).map((c) => `${c.tool} ${JSON.stringify(c.arguments)}: ${c.outcome}`);\nconst evidence = (final.evidence || []).map((e) => `${e.tool}(${JSON.stringify(e.arguments)})`);\nlet status = run.status || 'error';\nif (status === 'running') status = 'timed_out';\nconst summary = String(final.answer || run.error || run.detail || '').slice(0, 1500);\nconst lines = [\n  `**Incident ${row.incident_id}** (${row.pack}): run ${status}${decision && decision.timed_out ? ' (approval timed out)' : ''}`,\n  summary,\n  changes.length ? `Changes: ${changes.join('; ')}` : 'Changes: none',\n  runUrl,\n].filter(Boolean);\nreturn { json: {\n  mode: row.mode,\n  incident_id: row.incident_id,\n  pack: row.pack,\n  status,\n  run_id: run.id || '',\n  run_url: runUrl,\n  summary,\n  changes: final.changes || [],\n  citations: evidence,\n  decided: decision ? (decision.timed_out ? 'timed out' : decision.approved ? 'approved' : 'rejected') : '',\n  text: lines.join('\\n'),\n} };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "c627c73b-b372-5890-9e79-794021e7d2fd",
+      "name": "Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return { json: { ...$json, status: 'running', detail: 'still running after 20 minutes' } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "27198005-3a7c-532c-bf13-ee328a7b172e",
+      "name": "Timed out",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const error = $json.error || {};\nreturn { json: { status: 'error', detail: String(error.message || error.description || JSON.stringify($json)).slice(0, 500) } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "5152a628-b4f3-5f31-9fa4-b2ee1bf5dc46",
+      "name": "Request failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return { json: { status: 'error', detail: $json.problem } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "86830369-40d7-52af-a6b8-3868ef50e595",
+      "name": "Incomplete row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2b665024-649d-5e9a-8eb6-4a35444dccba",
+              "leftValue": "={{ $json.mode === 'test' || ($('Decision').isExecuted && $('Decision').last().json.via_link) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "40d0032b-5977-5f44-bd82-f43491de4abc",
+      "name": "Answer with outcome?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "87663964-4a06-5dec-8d86-21b5ea1031e3",
+      "name": "Respond with outcome",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fa7496f8-b7d4-5ff9-b6fa-9bc26e437ef7",
+              "leftValue": "={{ $('Outcome').first().json.mode === 'live' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "da752b4e-33a5-564f-ba89-3ca268ccdbf0",
+      "name": "Live?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2c323b81-68aa-5243-b2cd-0e460db54e0d",
+              "leftValue": "={{ !!$env.INCIDENT_SHEET_ID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "bb187f20-0d73-56b8-9037-e804e4a8563a",
+      "name": "Sheet configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2880,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5678/webhook/sentinel/w2-sheet-outcome",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Outcome').first().json) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "b2c099f4-e188-5dd5-a3d3-324427e105e6",
+      "name": "Send outcome to sheet workflow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        600
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "n8nWebhookToken",
+          "name": "n8n webhook token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7357bb45-b7cb-5998-9b24-563ad979369d",
+              "leftValue": "={{ !!$env.NOTIFY_WEBHOOK_URL }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "07ac4f13-c028-5310-b42a-341ad430cb63",
+      "name": "Chat configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3360,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns this item's `text` into the body that the chosen chat expects.\n// NOTIFY_CHANNEL is \"discord\" (default) or \"slack\"; both take an incoming-webhook URL.\nconst text = String($('Outcome').first().json.text || '').slice(0, 1900);\nconst channel = String($env.NOTIFY_CHANNEL || 'discord').toLowerCase();\nreturn { json: { channel, payload: channel === 'slack' ? { text } : { content: text } } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "e46df886-b054-545f-9954-ec8db8f88724",
+      "name": "Outcome message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NOTIFY_WEBHOOK_URL }}",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "34a19c9a-dac5-5194-a727-f0565e3e1ea8",
+      "name": "Post outcome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3840,
+        600
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Test request": {
+      "main": [
+        [
+          {
+            "node": "Incident row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From sheet trigger": {
+      "main": [
+        [
+          {
+            "node": "Incident row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incident row": {
+      "main": [
+        [
+          {
+            "node": "Row complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Row complete?": {
+      "main": [
+        [
+          {
+            "node": "Start agent run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Incomplete row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start agent run": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 s": {
+      "main": [
+        [
+          {
+            "node": "Get run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get run": {
+      "main": [
+        [
+          {
+            "node": "Still running?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still running?": {
+      "main": [
+        [
+          {
+            "node": "Keep waiting?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs approval?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep waiting?": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Timed out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs approval?": {
+      "main": [
+        [
+          {
+            "node": "Approval request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval request": {
+      "main": [
+        [
+          {
+            "node": "Answer a request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer a request?": {
+      "main": [
+        [
+          {
+            "node": "Respond with approval request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to chat?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond with approval request": {
+      "main": [
+        [
+          {
+            "node": "Post to chat?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to chat?": {
+      "main": [
+        [
+          {
+            "node": "Approval message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval message": {
+      "main": [
+        [
+          {
+            "node": "Post approval request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post approval request": {
+      "main": [
+        [
+          {
+            "node": "Wait for decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for decision": {
+      "main": [
+        [
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          {
+            "node": "Relay decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relay decision": {
+      "main": [
+        [
+          {
+            "node": "Still running?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Timed out": {
+      "main": [
+        [
+          {
+            "node": "Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request failed": {
+      "main": [
+        [
+          {
+            "node": "Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incomplete row": {
+      "main": [
+        [
+          {
+            "node": "Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outcome": {
+      "main": [
+        [
+          {
+            "node": "Answer with outcome?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer with outcome?": {
+      "main": [
+        [
+          {
+            "node": "Respond with outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Live?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond with outcome": {
+      "main": [
+        [
+          {
+            "node": "Live?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live?": {
+      "main": [
+        [
+          {
+            "node": "Sheet configured?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet configured?": {
+      "main": [
+        [
+          {
+            "node": "Send outcome to sheet workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send outcome to sheet workflow": {
+      "main": [
+        [
+          {
+            "node": "Chat configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat configured?": {
+      "main": [
+        [
+          {
+            "node": "Outcome message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outcome message": {
+      "main": [
+        [
+          {
+            "node": "Post outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "Europe/Paris"
+  },
+  "active": false
+}

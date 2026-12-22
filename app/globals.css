@@ -139,6 +139,24 @@ mark { background: var(--mark); color: inherit; padding: 0.1em 0; box-decoration
 .pass::before { clip-path: polygon(0 55%, 18% 38%, 38% 58%, 82% 8%, 100% 24%, 40% 94%); }
 .fine { font-size: 0.94rem; color: var(--soft); }
 
+/* The n8n workflow */
+.automation { background: var(--night); color: #fff; --ink: #fff; --floor: #121442; --soft: #c3c5e6; --dim: #c3c5e6; --ring: #fff; --fill: var(--saffron); --on-fill: #121442; --pass: #8cf0c5; grid-template-columns: minmax(0, 1fr); }
+.automation .copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.automation .copy h3 { grid-row: span 4; font-size: clamp(2rem, 4.6vw, 4rem); }
+.flow-box { aspect-ratio: 4020 / 870; }
+.flow { display: block; width: 100%; height: 100%; }
+.flow path { fill: none; stroke: #4a4e9c; stroke-width: 9; transition: stroke 0.15s; }
+.flow path.on { stroke: var(--saffron); }
+.flow .node { fill: #2d3180; stroke: none; transition: fill 0.15s; }
+.flow .node.on { fill: var(--saffron); }
+.flow .node.now { fill: #fff; }
+.now-on code { font-size: 1em; font-weight: 600; }
+.chat { background: #f6f6fa; color: #121442; --ring: #2437e0; --fill: #2437e0; --on-fill: #fff; --ink: #121442; padding: clamp(18px, 2.4vw, 32px); display: grid; gap: 14px; }
+.chat pre { margin: 0; white-space: pre-wrap; background: #e4e5f2; padding: 14px 16px; line-height: 1.5; }
+.chat .btn[aria-pressed='true'] { opacity: 1; background: #121442; border-color: #121442; color: #fff; }
+.held { color: #ffd27a; }
+.held::before { height: 0.22em !important; vertical-align: middle; }
+
 /* Billing sits on the wall blue in both themes */
 .billing { background: var(--blue); color: #fff; --dim: #dfe2ff; --ring: #fff; --fill: var(--saffron); --on-fill: #121442; --ink: #fff; --floor: #2437e0; --pass: #ffffff; --fail: #ffd27a; }
 :root[data-theme='dark'] .billing { background: #2033cc; }
@@ -257,7 +275,9 @@ form .btn { justify-self: start; }
   .lead > :not(.role) { grid-column: 1 / -1; }
   .maze-buttons .btn { min-height: 44px; padding: 7px 13px; font-size: 0.97rem; }
   h1 { font-size: 10.9vw; }
-  .sash .copy { grid-template-columns: minmax(0, 1fr); }
+  .sash .copy, .automation .copy { grid-template-columns: minmax(0, 1fr); }
+  .flow-box { overflow-x: auto; aspect-ratio: auto; }
+  .flow { width: 760px; height: 165px; }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
   .figures dd { font-size: 4.2rem; }
   .points, form { grid-template-columns: minmax(0, 1fr); }

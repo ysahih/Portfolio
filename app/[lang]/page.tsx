@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import Maze from '../components/Maze';
 import CitationCheck from '../components/CitationCheck';
+import Approval from '../components/Approval';
 import WebhookRace from '../components/WebhookRace';
 import ShellLexer from '../components/ShellLexer';
 import SelfTest from '../components/SelfTest';
@@ -24,7 +25,7 @@ function Links({ t, repo, demo, name }: { t: Labels; repo: string; demo?: string
 
 function Case({ t, id, copy, demo, children }: {
   t: Labels;
-  id: 'sentinel' | 'billing' | 'sash';
+  id: 'sentinel' | 'automation' | 'billing' | 'sash';
   copy: { title: string; body: string; note?: string };
   demo: ReactNode;
   children?: ReactNode;
@@ -99,6 +100,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               {t.sentinel.results.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
             </dl>
           </Case>
+          <Case t={t.work} id="automation" copy={t.automation} demo={<Approval t={t.automation.demo} />} />
           <Case t={t.work} id="billing" copy={t.billing} demo={<WebhookRace t={t.billing.demo} />} />
           <Case t={t.work} id="sash" copy={t.sash} demo={<ShellLexer t={t.sash.demo} />} />
         </section>

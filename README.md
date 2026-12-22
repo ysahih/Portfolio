@@ -9,8 +9,9 @@ The page runs the work instead of describing it:
 | Maze in the header | [cub3D](https://github.com/ysahih/cub3D), C, compiled to WebAssembly | `wasm/cub3d_host.c`, `app/components/Maze.tsx` |
 | Shell line | Lexer and syntax analyser of [Sash](https://github.com/ysahih/Sash), C, compiled to WebAssembly | `wasm/sash_host.c`, `app/components/ShellLexer.tsx` |
 | Citation check | TypeScript port of [Sentinel](https://github.com/ysahih/Sentinel)'s `citations.py` | `app/lib/citations.ts` |
+| Approval workflow | W2 of [Sentinel's n8n integration](https://github.com/ysahih/Sentinel/tree/main/integrations/n8n), executed from the committed file by a small runtime | `app/lib/workflow.ts`, `public/workflows/w2.json` |
 | Webhook race | Model of the race handled by [billing-service](https://github.com/ysahih/billing-service) | `app/lib/race.ts` |
-| Self-test | 23 checks on the code above, run in the visitor's browser | `app/lib/checks.ts` |
+| Self-test | 26 checks on the code above, run in the visitor's browser | `app/lib/checks.ts` |
 
 ## Commands
 

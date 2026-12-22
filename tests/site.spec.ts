@@ -35,6 +35,17 @@ test('an altered quote is rejected, the exact one is accepted', async ({ page })
   await expect(demo.locator('mark')).toHaveText('the SLO is breached');
 });
 
+test('the n8n workflow acts only on an approval', async ({ page }) => {
+  await page.goto('/en');
+  const demo = page.locator('#automation .demo');
+  await expect(demo.locator('.now-on')).toContainText('Wait for decision');
+  await demo.getByRole('button', { name: 'Don’t answer' }).click();
+  await expect(demo.getByRole('status')).toContainText('the workflow rejected it');
+  await demo.getByRole('button', { name: 'Run it again' }).click();
+  await demo.getByRole('button', { name: 'Approve' }).click();
+  await expect(demo.getByRole('status')).toHaveText('Alert created, because you approved it.');
+});
+
 test('inserting first leaves exactly one invoice', async ({ page }) => {
   await page.goto('/en');
   const demo = page.locator('#billing .demo');

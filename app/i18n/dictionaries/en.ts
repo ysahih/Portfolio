@@ -23,6 +23,7 @@ const en = {
       { term: 'Looking for', value: '24-month apprenticeship (alternance)' },
       { term: 'Start', value: 'January 2027' },
       { term: 'Rhythm', value: '2 weeks company, 1 week school' },
+      { term: 'School fees', value: 'None, 42 Paris is free' },
       { term: 'Where', value: 'Paris and Île-de-France' },
     ],
   },
@@ -36,7 +37,7 @@ const en = {
   },
   work: {
     title: 'Don’t read about my work. Run it.',
-    intro: 'Three things I built, each reduced to the part that was hard. Change the inputs and try to break them.',
+    intro: 'Four things I built, each reduced to the part that was hard. Change the inputs and try to break them.',
     code: 'Code', demo: 'Live demo',
   },
   sentinel: {
@@ -60,6 +61,23 @@ const en = {
       short: 'Rejected. Too short to prove anything.',
       missing: 'Rejected. The source never says:',
       port: 'The same check as Sentinel’s citations.py, ported to TypeScript.',
+    },
+  },
+  automation: {
+    title: 'The agent asks. You decide.',
+    body: 'Four n8n workflows connect Sentinel to an inbox, a spreadsheet, a team chat and a weekly digest. In this one, an incident starts the agent, and anything it wants to change waits for a person. Here, that person is you.',
+    note: 'n8n is self-hosted and holds two tokens with separate rights. Saying nothing counts as a no: after 60 minutes the action is rejected.',
+    demo: {
+      canvas: 'The n8n workflow, with the path taken so far highlighted',
+      loading: 'Loading the workflow…', failed: 'The workflow could not load. Reload the page to try again.',
+      paused: 'Paused at', node: 'Running',
+      needed: 'Approval needed for incident', wants: 'The agent wants to make this change:',
+      approve: 'Approve', reject: 'Reject', ignore: 'Don’t answer',
+      approved: 'Alert created, because you approved it.',
+      rejected: 'Nothing changed. The rejection was recorded.',
+      timedOut: 'Nothing changed. With no answer in 60 minutes, the workflow rejected it.',
+      again: 'Run it again',
+      note: 'The page executes the workflow file from the repository. The replies from Sentinel are scripted.',
     },
   },
   billing: {
@@ -94,7 +112,7 @@ const en = {
     body: 'They cover the code behind the demos above, including the cases from Sentinel’s own test file.',
     again: 'Run them again', source: 'Read the checks', show: 'Show every check',
     ok: 'passed', bad: 'failed',
-    groups: { citations: 'Citations', webhooks: 'Webhooks', shell: 'Shell', maze: 'Maze' },
+    groups: { citations: 'Citations', webhooks: 'Webhooks', shell: 'Shell', maze: 'Maze', automation: 'n8n workflow' },
   },
   other: {
     title: 'Also built',
@@ -131,11 +149,12 @@ const en = {
     schools: [
       { name: '42 Paris', when: 'Since Nov 2026', text: 'Preparing “Expert en architecture informatique”, a level 7 title (RNCP 39774). Level 14, internship requirement validated, eligible for a 24-month apprenticeship.' },
       { name: '1337, 42 Network', when: '2022 to Oct 2026', text: 'Khouribga, Morocco. Systems and network programming, algorithms and databases, learned through projects and peer review, with no lectures.' },
-      { name: 'Chouaïb Doukkali University', when: '2022 to 2023', text: 'El Jadida, Morocco. DEUG in English studies.' },
+      { name: 'Chouaïb Doukkali University', when: '2019 to 2022', text: 'El Jadida, Morocco. DEUG in English studies.' },
+      { name: 'Baccalauréat', when: '2019', text: 'Physical sciences (Sciences Physiques, PC).' },
     ],
     skillsTitle: 'What I work with',
     skills: [
-      { label: 'AI', items: 'RAG, LangGraph, MCP, LLM evaluation, Ollama, Claude API, Gemini API, whisper.cpp' },
+      { label: 'AI', items: 'RAG, LangGraph, MCP, n8n, LLM evaluation, Ollama, Claude API, Gemini API, whisper.cpp' },
       { label: 'Back-end', items: 'Python, FastAPI, SQLAlchemy, Node.js, NestJS, Express, REST, WebSockets, C, C++98' },
       { label: 'Data', items: 'PostgreSQL, pgvector, SQL, Prisma, MySQL, MongoDB' },
       { label: 'Front-end', items: 'TypeScript, React, Next.js, Redux Toolkit, RTK Query, Tailwind CSS, Electron' },
