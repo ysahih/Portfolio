@@ -8,38 +8,50 @@ import SelfTest from '../components/SelfTest';
 import ThemeToggle from '../components/ThemeToggle';
 import ContactForm from '../components/ContactForm';
 import { PERSON, PROJECTS, OTHER } from '../data/links';
-import { getDictionary } from '../i18n/get-dictionary';
+import { getDictionary, type Dictionary } from '../i18n/get-dictionary';
 import type { Locale } from '../i18n/config';
 
-export default function Page({ params }: { params: { lang: Locale } }) {
-  const t = getDictionary(params.lang);
-  const other = params.lang === 'fr' ? 'en' : 'fr';
+type Labels = Dictionary['work'];
+
+function Links({ t, repo, demo, name }: { t: Labels; repo: string; demo?: string; name: string }) {
+  return (
+    <p className="row links">
+      {demo && <a className="btn solid" href={demo}>{t.demo}<span className="sr"> {name}</span></a>}
+      <a className="btn" href={repo}>{t.code}<span className="sr"> {name}</span></a>
+    </p>
+  );
+}
+
+function Case({ t, id, copy, demo, children }: {
+  t: Labels;
+  id: 'sentinel' | 'billing' | 'sash';
+  copy: { title: string; body: string; note?: string };
+  demo: ReactNode;
+  children?: ReactNode;
+}) {
+  const p = PROJECTS[id];
+  return (
+    <article className={`band case ${id}`} id={id}>
+      <div className="copy">
+        <h3>{copy.title}</h3>
+        <p>{copy.body}</p>
+        {copy.note && <p>{copy.note}</p>}
+        {children}
+        {p.stack.length > 1 && <p className="stack">{p.stack.join(', ')}</p>}
+        <Links t={t} repo={p.repo} demo={'demo' in p ? p.demo : undefined} name={id} />
+      </div>
+      {demo}
+    </article>
+  );
+}
+
+export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = (await params).lang as Locale; // the layout has already refused anything else
+  const t = getDictionary(lang);
+  const other = lang === 'fr' ? 'en' : 'fr';
   // Read at build time: without a Resend key the form is left out, so nobody
   // meets a form that cannot deliver.
   const hasForm = Boolean(process.env.RESEND_API_KEY);
-
-  const Links = ({ repo, demo, name }: { repo: string; demo?: string; name: string }) => (
-    <p className="row links">
-      {demo && <a className="btn solid" href={demo}>{t.work.demo}<span className="sr"> {name}</span></a>}
-      <a className="btn" href={repo}>{t.work.code}<span className="sr"> {name}</span></a>
-    </p>
-  );
-  const Case = ({ id, copy, demo, children }: { id: 'sentinel' | 'billing' | 'sash'; copy: { title: string; body: string; note?: string }; demo: ReactNode; children?: ReactNode }) => {
-    const p = PROJECTS[id];
-    return (
-      <article className={`band case ${id}`} id={id}>
-        <div className="copy">
-          <h3>{copy.title}</h3>
-          <p>{copy.body}</p>
-          {copy.note && <p>{copy.note}</p>}
-          {children}
-          {p.stack.length > 1 && <p className="stack">{p.stack.join(', ')}</p>}
-          <Links repo={p.repo} demo={'demo' in p ? p.demo : undefined} name={id} />
-        </div>
-        {demo}
-      </article>
-    );
-  };
 
   return (
     <>
@@ -66,7 +78,7 @@ export default function Page({ params }: { params: { lang: Locale } }) {
               <p className="role">{t.hero.role}</p>
               <p>{t.hero.statement}</p>
               <p className="row">
-                <a className="btn solid" href={PERSON.cv[params.lang].href} download={PERSON.cv[params.lang].file}>{t.hero.cv}</a>
+                <a className="btn solid" href={PERSON.cv[lang].href} download={PERSON.cv[lang].file}>{t.hero.cv}</a>
                 <a className="btn" href={`mailto:${PERSON.email}`}>{t.hero.contact}</a>
                 <a className="btn plain" href={PERSON.cv[other].href} download={PERSON.cv[other].file} lang={other} hrefLang={other}>{t.hero.cvOther}</a>
               </p>
@@ -82,13 +94,13 @@ export default function Page({ params }: { params: { lang: Locale } }) {
             <h2 id="work-title">{t.work.title}</h2>
             <p>{t.work.intro}</p>
           </div>
-          <Case id="sentinel" copy={t.sentinel} demo={<CitationCheck t={t.sentinel.demo} />}>
+          <Case t={t.work} id="sentinel" copy={t.sentinel} demo={<CitationCheck t={t.sentinel.demo} />}>
             <dl className="results">
               {t.sentinel.results.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
             </dl>
           </Case>
-          <Case id="billing" copy={t.billing} demo={<WebhookRace t={t.billing.demo} />} />
-          <Case id="sash" copy={t.sash} demo={<ShellLexer t={t.sash.demo} />} />
+          <Case t={t.work} id="billing" copy={t.billing} demo={<WebhookRace t={t.billing.demo} />} />
+          <Case t={t.work} id="sash" copy={t.sash} demo={<ShellLexer t={t.sash.demo} />} />
         </section>
 
         <section className="band self" id="checks" aria-labelledby="checks-title">
@@ -148,7 +160,7 @@ export default function Page({ params }: { params: { lang: Locale } }) {
           </p>
           {hasForm && <ContactForm t={t.contact.form} />}
           <p className="row">
-            <a className="btn solid" href={PERSON.cv[params.lang].href} download={PERSON.cv[params.lang].file}>{t.hero.cv}</a>
+            <a className="btn solid" href={PERSON.cv[lang].href} download={PERSON.cv[lang].file}>{t.hero.cv}</a>
             <a className="btn" href={PERSON.linkedin}>LinkedIn</a>
             <a className="btn" href={PERSON.github}>GitHub</a>
             <a className="btn" href={PERSON.x}>X</a>

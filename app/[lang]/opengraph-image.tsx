@@ -11,16 +11,18 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export async function generateImageMetadata({ params }: { params: { lang: string } }) {
-  const lang = isLocale(params.lang) ? params.lang : 'fr';
+export async function generateImageMetadata({ params }: { params: { lang: string } | Promise<{ lang: string }> }) {
+  const segment = (await params).lang;
+  const lang = isLocale(segment) ? segment : 'fr';
   return [{ id: 'og', size, contentType, alt: getDictionary(lang).meta.ogAlt }];
 }
 
 const [YELLOW, BLUE, DEEP, PAPER, INK] = ['#f6b73c', '#2437e0', '#1422a0', '#f6f6fa', '#121442'];
 
 /* The corridor from the hero: ceiling, floor and walls drawn in perspective. */
-export default function OpengraphImage({ params }: { params: { lang: string } }) {
-  const lang = isLocale(params.lang) ? params.lang : 'fr';
+export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
+  const segment = (await params).lang;
+  const lang = isLocale(segment) ? segment : 'fr';
   const { meta } = getDictionary(lang);
   const font = readFileSync(join(process.cwd(), 'app/fonts/archivo-black.woff'));
 

@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dictionary } from '../i18n/get-dictionary';
 import { runRace, type Strategy } from '../lib/race';
 
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export default function WebhookRace({ t }: { t: Dictionary['billing']['demo'] }) {
   const [strategy, setStrategy] = useState<Strategy>('check-first');
   const [crash, setCrash] = useState(false);
@@ -14,7 +16,7 @@ export default function WebhookRace({ t }: { t: Dictionary['billing']['demo'] })
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setNow(Infinity);
+    if (still()) return;
     let raf = 0;
     const t0 = performance.now();
     const step = () => {
@@ -22,9 +24,11 @@ export default function WebhookRace({ t }: { t: Dictionary['billing']['demo'] })
       setNow(sim >= race.end ? Infinity : sim);
       if (sim < race.end) raf = requestAnimationFrame(step);
     };
-    step();
+    raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [race]);
+
+  const rewind = () => setNow(still() ? Infinity : 0);
 
   const done = now === Infinity;
   const count = race.lanes.filter((l) => l.outcome === 'processed' && l.end <= now).length;
@@ -35,7 +39,7 @@ export default function WebhookRace({ t }: { t: Dictionary['billing']['demo'] })
       <fieldset className="row">
         <legend>{t.strategy}</legend>
         {([['check-first', t.naive], ['insert-first', t.safe]] as const).map(([id, label]) => (
-          <label key={id} className="btn small"><input type="radio" name="strategy" checked={strategy === id} onChange={() => setStrategy(id)} />{label}</label>
+          <label key={id} className="btn small"><input type="radio" name="strategy" checked={strategy === id} onChange={() => { rewind(); setStrategy(id); }} />{label}</label>
         ))}
       </fieldset>
       <ol className="lanes" aria-label={t.chart}>
@@ -60,8 +64,8 @@ export default function WebhookRace({ t }: { t: Dictionary['billing']['demo'] })
         <strong>{count}</strong> {done && (race.invoices === 1 ? t.one : t.many)}
       </p>
       <div className="row">
-        <button type="button" className="btn solid" onClick={() => setSeed((s) => s + 1)}>{t.run}</button>
-        <label className="btn check"><input type="checkbox" checked={crash} onChange={(e) => setCrash(e.target.checked)} />{t.crash}</label>
+        <button type="button" className="btn solid" onClick={() => { rewind(); setSeed((s) => s + 1); }}>{t.run}</button>
+        <label className="btn check"><input type="checkbox" checked={crash} onChange={(e) => { rewind(); setCrash(e.target.checked); }} />{t.crash}</label>
       </div>
     </div>
   );

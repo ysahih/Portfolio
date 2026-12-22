@@ -4,7 +4,7 @@ import { defaultLocale, locales } from './app/i18n/config';
 /* French is the default: "/" and any path without a locale prefix are
    redirected to /fr. API routes, Next internals and static files are
    excluded by the matcher below. */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) return NextResponse.next();

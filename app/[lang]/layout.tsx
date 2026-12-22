@@ -33,10 +33,11 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
-  if (!isLocale(params.lang)) return {};
-  const { meta } = getDictionary(params.lang);
-  const url = `${SITE_URL}/${params.lang}`;
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const { meta } = getDictionary(lang);
+  const url = `${SITE_URL}/${lang}`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -56,7 +57,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
       url,
       siteName: PERSON.name,
       locale: meta.ogLocale,
-      alternateLocale: params.lang === 'fr' ? ['en_US'] : ['fr_FR'],
+      alternateLocale: lang === 'fr' ? ['en_US'] : ['fr_FR'],
       title: meta.title,
       description: meta.description,
     },
@@ -72,15 +73,16 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }) {
-  if (!isLocale(params.lang)) notFound();
-  const lang: Locale = params.lang;
+  const { lang: segment } = await params;
+  if (!isLocale(segment)) notFound();
+  const lang: Locale = segment;
   const dict = getDictionary(lang);
 
   const jsonLd = {
