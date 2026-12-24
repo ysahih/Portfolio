@@ -148,7 +148,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             <h2>{t.background.skillsTitle}</h2>
             <dl className="skills">
               {t.background.skills.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.items}</dd></div>)}
-              <div><dt>{t.background.languagesTitle}</dt><dd>{t.background.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</dd></div>
+              <div><dt>{t.background.languagesTitle}</dt><dd>{t.background.languages.map((l) => (l.level ? `${l.name} (${l.level})` : l.name)).join(', ')}</dd></div>
             </dl>
           </div>
         </section>
