@@ -4,13 +4,13 @@ import type { Dictionary } from './en';
    "~" devient une espace insécable (avant : ; ? ! % et dans les guillemets). */
 const raw: Dictionary = {
   meta: {
-    title: 'Youssef Sahih, software engineer (IA et back-end), alternance janvier 2027, Paris',
+    title: 'Youssef Sahih, développeur full-stack et IA, alternance janvier à avril 2027, Paris',
     description:
-      'Software engineer à 42 Paris, je cherche une alternance de 24 mois dès janvier 2027 en Île-de-France. Essayez mon moteur 3D en C, mon vérificateur de citations et mes webhooks concurrents dans votre navigateur.',
+      'Développeur full-stack et IA à 42 Paris, je cherche une alternance de 24 mois, début de janvier à avril 2027, en Île-de-France. Essayez mon moteur 3D en C, mon vérificateur de citations et mes webhooks concurrents dans votre navigateur.',
     ogLocale: 'fr_FR',
-    ogRole: 'Software engineer, IA et back-end',
-    ogLine: 'Alternance de 24 mois dès janvier 2027, Paris',
-    ogAlt: 'Youssef Sahih, software engineer, cherche une alternance dès janvier 2027 à Paris',
+    ogRole: 'Développeur full-stack et IA',
+    ogLine: 'Alternance de 24 mois, début de janvier à avril 2027, Paris',
+    ogAlt: 'Youssef Sahih, développeur full-stack et IA, cherche une alternance, début de janvier à avril 2027, à Paris',
   },
   nav: {
     label: 'Principale', home: 'Youssef Sahih, haut de page', skip: 'Aller au contenu',
@@ -19,12 +19,12 @@ const raw: Dictionary = {
     theme: 'Passer du thème clair au thème sombre',
   },
   hero: {
-    role: 'Software engineer, IA et back-end',
-    statement: 'Je construis des back-ends et des outils IA, et je livre les tests qui prouvent qu’ils fonctionnent. Trois ans d’expérience, dont 26 mois en production.',
+    role: 'Développeur full-stack et IA',
+    statement: 'Je construis des applications entières, de l’interface à la base de données, avec des fonctions d’IA, et je livre les tests qui prouvent qu’ils fonctionnent. Trois ans d’expérience, dont 26 mois en production.',
     cv: 'Télécharger mon CV', cvOther: 'English résumé', contact: 'M’écrire',
     facts: [
       { term: 'Je cherche', value: 'Une alternance de 24 mois' },
-      { term: 'Début', value: 'Janvier 2027' },
+      { term: 'Début', value: 'De janvier à avril 2027' },
       { term: 'Rythme', value: '2 semaines en entreprise, 1 semaine à l’école' },
       { term: 'École', value: 'Sans frais, 42 Paris est gratuite' },
       { term: 'Lieu', value: 'Paris et Île-de-France' },
@@ -169,11 +169,11 @@ const raw: Dictionary = {
     languages: [
       { name: 'Arabe', level: 'langue maternelle' },
       { name: 'Anglais', level: 'C1, langue de travail' },
-      { name: 'Français', level: 'A2, en progression' },
+      { name: 'Français', level: '' },
     ],
   },
   contact: {
-    title: 'Vous recrutez un alternant pour janvier 2027~?',
+    title: 'Vous recrutez un alternant pour début 2027~?',
     body: 'Écrivez-moi ou appelez-moi. J’habite à Argenteuil (95) et je peux travailler partout en Île-de-France.',
     form: {
       name: 'Votre nom', email: 'Votre e-mail', subject: 'Objet', message: 'Message',

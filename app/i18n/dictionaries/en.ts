@@ -1,13 +1,13 @@
 /* Source of truth for the Dictionary type: fr.ts must have the same shape. */
 const en = {
   meta: {
-    title: 'Youssef Sahih, software engineer (AI & back-end), apprenticeship January 2027, Paris',
+    title: 'Youssef Sahih, full-stack and AI software engineer, apprenticeship January to April 2027, Paris',
     description:
-      'Software engineer at 42 Paris, looking for a 24-month apprenticeship (alternance) from January 2027 in Île-de-France. Run my C raycaster, my citation checker and a webhook race in your browser.',
+      'Software engineer at 42 Paris, looking for a 24-month apprenticeship (alternance) starting January to April 2027 in Île-de-France. Run my C raycaster, my citation checker and a webhook race in your browser.',
     ogLocale: 'en_US',
-    ogRole: 'Software engineer, AI and back-end',
-    ogLine: '24-month apprenticeship from January 2027, Paris',
-    ogAlt: 'Youssef Sahih, software engineer, looking for an apprenticeship from January 2027 in Paris',
+    ogRole: 'Full-stack and AI software engineer',
+    ogLine: '24-month apprenticeship, start January to April 2027, Paris',
+    ogAlt: 'Youssef Sahih, full-stack and AI software engineer, looking for an apprenticeship starting January to April 2027 in Paris',
   },
   nav: {
     label: 'Main', home: 'Youssef Sahih, top of page', skip: 'Skip to content',
@@ -16,12 +16,12 @@ const en = {
     theme: 'Switch between light and dark',
   },
   hero: {
-    role: 'Software engineer, AI and back-end',
-    statement: 'I build back-ends and AI tools, and I ship the tests that prove they work. Three years of experience, 26 months of it in production.',
+    role: 'Full-stack and AI software engineer',
+    statement: 'I build whole applications, from interface to database, with AI features inside, and I ship the tests that prove they work. Three years of experience, 26 months of it in production.',
     cv: 'Download résumé', cvOther: 'CV en français', contact: 'Email me',
     facts: [
       { term: 'Looking for', value: '24-month apprenticeship (alternance)' },
-      { term: 'Start', value: 'January 2027' },
+      { term: 'Start', value: 'January to April 2027' },
       { term: 'Rhythm', value: '2 weeks company, 1 week school' },
       { term: 'School fees', value: 'None, 42 Paris is free' },
       { term: 'Where', value: 'Paris and Île-de-France' },
@@ -166,11 +166,11 @@ const en = {
     languages: [
       { name: 'Arabic', level: 'native' },
       { name: 'English', level: 'C1, working language' },
-      { name: 'French', level: 'A2, improving' },
+      { name: 'French', level: '' },
     ],
   },
   contact: {
-    title: 'Hiring an apprentice for January 2027?',
+    title: 'Hiring an apprentice for early 2027?',
     body: 'Write or call. I’m based in Argenteuil (95) and can work anywhere in Île-de-France.',
     form: {
       name: 'Your name', email: 'Your email', subject: 'Subject', message: 'Message',
