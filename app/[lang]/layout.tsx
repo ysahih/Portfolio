@@ -92,7 +92,7 @@ export default async function RootLayout({
     url: `${SITE_URL}/${lang}`,
     image: `${SITE_URL}${PERSON.photo}`,
     description: dict.meta.description,
-    jobTitle: 'Software Engineer',
+    jobTitle: dict.hero.role,
     address: { '@type': 'PostalAddress', addressLocality: 'Argenteuil', postalCode: '95100', addressCountry: 'FR' },
     email: PERSON.email,
     telephone: PERSON.telHref.slice(4),
