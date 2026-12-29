@@ -3,7 +3,7 @@ const en = {
   meta: {
     title: 'Youssef Sahih, full-stack and AI software engineer, apprenticeship January to April 2027, Paris',
     description:
-      'Software engineer at 42 Paris, looking for a 24-month apprenticeship (alternance) starting January to April 2027 in Île-de-France. Run my C raycaster, my citation checker and a webhook race in your browser.',
+      'Full-stack and AI software engineer at 42 Paris, looking for a 24-month apprenticeship (alternance) starting January to April 2027 in Île-de-France. Run my C raycaster, my citation checker and a webhook race in your browser.',
     ogLocale: 'en_US',
     ogRole: 'Full-stack and AI software engineer',
     ogLine: '24-month apprenticeship, start January to April 2027, Paris',
@@ -17,7 +17,7 @@ const en = {
   },
   hero: {
     role: 'Full-stack and AI software engineer',
-    statement: 'I build whole applications, from interface to database, with AI features inside, and I ship the tests that prove they work. Three years of experience, 26 months of it in production.',
+    statement: 'I build whole applications, from interface to database, and I build and evaluate LLM agents in Python. I ship the tests that prove they work. Three years of experience, 26 months of it in production.',
     cv: 'Download résumé', cvOther: 'CV en français', contact: 'Email me',
     facts: [
       { term: 'Looking for', value: '24-month apprenticeship (alternance)' },

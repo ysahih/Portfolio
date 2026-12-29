@@ -20,7 +20,7 @@ const raw: Dictionary = {
   },
   hero: {
     role: 'Développeur full-stack et IA',
-    statement: 'Je construis des applications entières, de l’interface à la base de données, avec des fonctions d’IA, et je livre les tests qui prouvent qu’ils fonctionnent. Trois ans d’expérience, dont 26 mois en production.',
+    statement: 'Je construis des applications entières, de l’interface à la base de données. Je crée et j’évalue aussi des agents LLM en Python. Je livre les tests qui prouvent que tout fonctionne. Trois ans d’expérience, dont 26 mois en production.',
     cv: 'Télécharger mon CV', cvOther: 'English résumé', contact: 'M’écrire',
     facts: [
       { term: 'Je cherche', value: 'Une alternance de 24 mois' },
